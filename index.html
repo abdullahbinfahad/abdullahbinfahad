@@ -275,6 +275,27 @@ h2{font-size:clamp(2rem,4.2vw,3.3rem);font-weight:850;font-weight:800;letter-spa
 .v-stack .w{position:absolute;left:calc(14px + var(--i)*16px);right:calc(14px + (2 - var(--i))*16px);top:calc(14px + var(--i)*30px);border-radius:10px;background:#0B1220;border:1px solid var(--line2);box-shadow:0 10px 24px -10px rgba(0,0,0,.8);padding:8px 10px;font-size:12px;animation:lift 6s ease-in-out infinite;animation-delay:calc(var(--i)*-2s)}
 .v-stack .u{font:600 10.5px var(--mono);color:#5EEAD4;margin-bottom:3px}.v-stack p{color:var(--t2);font-size:12px}
 @keyframes lift{0%,100%{transform:translateY(0)}33%{transform:translateY(-6px);border-color:rgba(45,212,191,.5)}}
+.los-main.ov{grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+.mod{padding:9px 10px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--line);transition:.4s;min-width:0}
+.mod.on{border-color:rgba(34,211,238,.55);background:rgba(34,211,238,.08);box-shadow:0 0 22px -10px rgba(34,211,238,.8)}
+.mod b{display:block;font-size:12.5px;font-weight:700;color:var(--t1)}
+.mod small{display:block;font-size:11px;color:var(--t3);line-height:1.35;margin:2px 0 6px}
+.mod>i{display:block;height:4px;border-radius:4px;background:rgba(255,255,255,.07);position:relative;overflow:hidden}
+.mod>i::after{content:"";position:absolute;inset:0;width:0;background:var(--c,var(--cy));border-radius:4px;transition:width 1.6s var(--ease)}
+.in .mod>i::after{width:var(--w)}
+.hd{display:flex;gap:4px}.hd em{width:11px;height:11px;border-radius:3px;background:rgba(255,255,255,.08)}.hd em.on{background:var(--em)}
+.pub{font-size:10.5px;color:var(--em);border:1px solid rgba(52,211,153,.4);border-radius:6px;padding:1px 6px}
+.los-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.los-foot span{font-size:10.5px;color:var(--t2);padding:3px 8px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.25)}
+.ml-flow{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;min-height:150px}
+.ml-src,.ml-out{display:grid;gap:6px}
+.ml-src span,.ml-out span{font-size:11px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);color:var(--t2);background:rgba(255,255,255,.03);position:relative}
+.ml-out span{color:#DDD6FE;border-color:rgba(167,139,250,.3);background:rgba(167,139,250,.08)}
+.ml-src span::after{content:"";position:absolute;right:-12px;top:50%;width:10px;height:1px;background:rgba(167,139,250,.6)}
+.ml-out span::before{content:"";position:absolute;left:-12px;top:50%;width:10px;height:1px;background:rgba(167,139,250,.6)}
+.ml-core{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;align-content:center;color:#fff;font-size:18px;background:radial-gradient(circle,#7C3AED,#4C1D95);animation:core 2.4s infinite}
+.ml-core b{font-size:10.5px;font-weight:700}
+@keyframes core{0%{box-shadow:0 0 0 0 rgba(167,139,250,.6)}70%{box-shadow:0 0 0 14px rgba(167,139,250,0)}100%{box-shadow:0 0 0 0 rgba(167,139,250,0)}}
 /* about */
 .about{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:50px}
 .about .card{padding:32px}
@@ -552,7 +573,13 @@ footer{border-top:1px solid var(--line);padding:40px 0;margin-top:40px}
         <span class="tagl" style="color:var(--cy)"><i></i>Personal life system</span>
         <h3>Life OS</h3>
         <p>A personal system for everything that matters — capture, organize and track goals, projects, habits and journal in one place, with a public journal view and cross-device sync.</p>
-        <div class="vis app los" aria-hidden="true"><div class="abar"><i></i><i></i><i></i><span>Life OS · Today</span><em><b class='sync'>● Synced</b></em></div><div class="abody"><nav class="los-nav"><span class="on">◎ Goals</span><span>▣ Projects</span><span>✓ Habits</span><span>✎ Journal</span></nav><div class="los-main"><div class="los-goal"><div><b>Pass HSK 5</b><small>62%</small></div><i style="--w:62%"></i></div><div class="los-goal"><div><b>Launch MarketLens AI</b><small>45%</small></div><i style="--w:45%;--c:#A78BFA"></i></div><div class="los-goal"><div><b>Read 24 books</b><small>78%</small></div><i style="--w:78%;--c:#34D399"></i></div><div class="los-habit"><b>Habits</b><span class="d on"></span><span class="d on"></span><span class="d on"></span><span class="d on"></span><span class="d"></span><span class="d on"></span><span class="d now"></span><small>🔥 5-day streak</small></div><div class="los-j"><b>Journal</b> “Shipped the habit tracker today…” <span>Public</span></div></div></div></div>
+        <div class="vis app los" aria-hidden="true"><div class="abar"><i></i><i></i><i></i><span>Life OS · Overview</span><em><b class='sync'>● Synced</b></em></div><div class="abody"><nav class="los-nav"><span class="on">◎ Goals</span><span>▣ Projects</span><span>✓ Habits</span><span>✎ Journal</span></nav><div class="los-main ov">
+<div class="mod"><b>◎ Goals</b><small>Long-term goals with progress tracking</small><i style="--w:70%"></i></div>
+<div class="mod"><b>▣ Projects</b><small>Tasks, milestones &amp; deadlines</small><i style="--w:55%;--c:#A78BFA"></i></div>
+<div class="mod"><b>✓ Habits</b><small>Daily check-ins &amp; streaks</small><span class="hd"><em class="on"></em><em class="on"></em><em class="on"></em><em></em><em class="on"></em></span></div>
+<div class="mod"><b>✎ Journal</b><small>Private notes + public journal page</small><span class="pub">Public view</span></div>
+<div class="los-foot"><span>⟳ Cross-device sync</span><span>🔐 Supabase auth</span><span>⚛ React + TypeScript</span></div>
+</div></div></div>
         <div class="tags"><span>React</span><span>TypeScript</span><span>Tailwind</span><span>Supabase</span></div>
         <div class="plinks"><a href="https://abdullahbinfahad.github.io/life-os/" target="_blank" rel="noopener">Explore project ↗</a><a href="https://github.com/abdullahbinfahad/life-os" target="_blank" rel="noopener">GitHub ↗</a></div>
       </article>
@@ -560,7 +587,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;margin-top:40px}
         <span class="tagl" style="color:var(--vi)"><i></i>AI platform</span>
         <h3>MarketLens AI</h3>
         <p>AI decision support for cross-border e-commerce — market intelligence, consumer insights, product research and business analysis in one workflow.</p>
-        <div class="vis app ml" aria-hidden="true"><div class="abar"><i></i><i></i><i></i><span>MarketLens AI · Product research</span><em><b class='ai'>✦ AI</b></em></div><div class="abody"><div class="ml-k"><div><small>Demand</small><b>↑ High</b></div><div><small>Competition</small><b>Medium</b></div><div><small>Est. margin</small><b>Good</b></div></div><svg class="ml-chart" viewBox="0 0 300 70" preserveAspectRatio="none"><defs><linearGradient id="mlg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#A78BFA" stop-opacity=".45"/><stop offset="1" stop-color="#A78BFA" stop-opacity="0"/></linearGradient></defs><path d="M0 60 L40 52 L80 56 L120 40 L160 44 L200 26 L240 30 L300 8 L300 70 L0 70Z" fill="url(#mlg)"/><path class="draw" d="M0 60 L40 52 L80 56 L120 40 L160 44 L200 26 L240 30 L300 8" fill="none" stroke="#A78BFA" stroke-width="2.5"/></svg><div class="ml-ins">✦ Insight: rising demand in eco kitchenware for EU buyers</div></div></div>
+        <div class="vis app ml" aria-hidden="true"><div class="abar"><i></i><i></i><i></i><span>MarketLens AI · Platform</span><em><b class='ai'>✦ AI</b></em></div><div class="abody"><div class="ml-flow"><div class="ml-src"><span>Market data</span><span>Product listings</span><span>Consumer reviews</span></div><div class="ml-core">✦<b>AI engine</b></div><div class="ml-out"><span>Market intelligence</span><span>Product research</span><span>Consumer insights</span><span>Business analysis</span></div></div></div></div>
         <div class="plinks"><a href="https://www.marketlens-ai.com" target="_blank" rel="noopener">Explore project ↗</a></div>
       </article>
       <article class="card p w3 tilt" data-rv>
@@ -779,7 +806,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;margin-top:40px}
   var st=[].slice.call(document.querySelectorAll('#steps div')),si=0;
   setInterval(function(){st[si].classList.remove('on');si=(si+1)%st.length;st[si].classList.add('on')},1500);
   function cyc(sel,ms){var e=[].slice.call(document.querySelectorAll(sel)),k=0;if(!e.length)return;e[0].classList.add('on');setInterval(function(){e[k].classList.remove('on');k=(k+1)%e.length;e[k].classList.add('on')},ms)}
-  cyc('.los-nav span',1800);cyc('.bx-steps span',1000);
+  (function(){var n=[].slice.call(document.querySelectorAll('.los-nav span')),m=[].slice.call(document.querySelectorAll('.mod')),k=0;if(!n.length)return;function set(){n.forEach(function(x,i){x.classList.toggle('on',i===k)});m.forEach(function(x,i){x.classList.toggle('on',i===k)})}set();setInterval(function(){k=(k+1)%n.length;set()},1800)})();cyc('.bx-steps span',1000);
   var Q=[['∫ x² dx','= x³/3 + C'],['√144','= 12'],['sin 30°','= 0.5'],['2x + 6 = 14','x = 4']],qi=0,qe=document.getElementById('calcq'),ae=document.getElementById('calca');
   setInterval(function(){qi=(qi+1)%Q.length;qe.textContent=Q[qi][0];ae.textContent=Q[qi][1]},2200);
 
