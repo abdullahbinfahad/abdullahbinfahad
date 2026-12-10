@@ -105,26 +105,27 @@ h1{font-size:clamp(2.5rem,5.4vw,4.5rem);line-height:1.02;font-weight:900;letter-
 @keyframes bob{50%{transform:translateY(-12px)}}
 
 
-.pcard{position:relative;border-radius:26px;padding:26px;background:linear-gradient(180deg,rgba(17,24,39,.85),rgba(10,15,28,.85));border:1px solid var(--line2);backdrop-filter:blur(14px);box-shadow:0 40px 80px -30px rgba(0,0,0,.8);isolation:isolate}
-.pcard::before{content:"";position:absolute;inset:-1px;border-radius:27px;padding:1px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,var(--cy) 80%,var(--vi) 90%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rotA 6s linear infinite;z-index:-1}
-@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
-@keyframes rotA{to{--a:360deg}}
-.pc-top{display:flex;gap:16px;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--line)}
-.pc-top img{width:88px;height:88px;border-radius:22px;object-fit:cover;border:2px solid rgba(34,211,238,.5);box-shadow:0 10px 30px -10px rgba(34,211,238,.6);background:#1e293b}
-.pc-top b{display:block;font-size:19px;letter-spacing:-.02em}
-.pc-top span{display:block;font-size:13px;color:var(--t2)}
-.pc-top em{display:inline-flex;align-items:center;gap:7px;font-style:normal;font-size:12px;font-weight:600;color:#A7F3D0;margin-top:6px}
-.pc-list{list-style:none;display:grid;gap:12px;padding:20px 0}
-.pc-list li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);transition:.3s}
-.pc-list li:hover{border-color:var(--line2);transform:translateX(4px)}
-.pi{color:var(--c);font-size:12px;margin-top:3px;text-shadow:0 0 10px var(--c)}
-.pc-list b{display:block;font-size:14.5px}.pc-list small{color:var(--t3);font-size:12.5px}
-.pc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.pc-stats div{text-align:center;padding:12px 6px;border-radius:14px;background:rgba(34,211,238,.06);border:1px solid rgba(34,211,238,.15)}
-.pc-stats b{display:block;font-size:20px;font-weight:800;letter-spacing:-.03em}
-.pc-stats span{font-size:11.5px;color:var(--t3)}
-.pc-stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-.pc-stack span{font:600 11.5px var(--mono);padding:5px 9px;border-radius:8px;color:var(--t2);border:1px solid var(--line);background:rgba(0,0,0,.25)}
+.pcard{position:relative;border-radius:28px;padding:30px;background:radial-gradient(120% 80% at 100% 0%,rgba(139,92,246,.14),transparent 55%),radial-gradient(100% 70% at 0% 100%,rgba(34,211,238,.10),transparent 55%),rgba(10,14,26,.78);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(16px);box-shadow:0 50px 100px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06)}
+.pc-top{display:flex;gap:18px;align-items:center}
+.pc-ph{flex:none;width:96px;height:96px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,var(--cy),var(--vi),var(--em),var(--cy))}
+.pc-ph img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid #0A0E1A;background:#1e293b}
+.pc-top b{display:block;font-size:21px;font-weight:800;letter-spacing:-.025em}
+.pc-role{display:block;font-size:14px;font-weight:600;margin-top:2px;background:linear-gradient(90deg,#A5F3FC,#C4B5FD);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pc-top em{display:flex;align-items:center;gap:8px;font-style:normal;font-size:12.5px;color:var(--t2);margin-top:8px}
+.pc-rows{list-style:none;margin:26px 0 0;border-top:1px solid var(--line)}
+.pc-rows li{display:flex;gap:14px;align-items:center;padding:14px 2px;border-bottom:1px solid var(--line);transition:transform .3s var(--ease)}
+.pc-rows li:hover{transform:translateX(5px)}
+.ti{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--g);color:#05070D;box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}
+.ti .ic{width:19px;height:19px;stroke-width:2}
+.pc-rows b{display:block;font-size:15px;font-weight:650;font-weight:600;letter-spacing:-.01em}
+.pc-rows small{display:block;color:var(--t3);font-size:12.8px;margin-top:1px}
+.pc-metrics{display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px}
+.pc-metrics div{padding:0 14px;border-left:1px solid var(--line)}
+.pc-metrics div:first-child{padding-left:2px;border-left:0}
+.pc-metrics b{display:block;font-size:26px;font-weight:800;letter-spacing:-.04em;background:linear-gradient(120deg,#fff,#A5F3FC 60%,#C4B5FD);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pc-metrics span{display:block;font-size:12px;line-height:1.35;color:var(--t3);margin-top:2px}
+.pc-lang{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--t2);text-align:center;letter-spacing:.01em}
+.pc-lang i{font-style:normal;color:var(--cy);margin:0 6px}
 /* marquee */
 .marquee{padding:26px 0;border-block:1px solid var(--line);overflow:hidden;background:linear-gradient(90deg,var(--bg),transparent 12%,transparent 88%,var(--bg))}
 .track{display:flex;gap:14px;width:max-content;animation:mq 45s linear infinite}
@@ -401,7 +402,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;margin-top:40px}
 </svg>
 
 <nav class="nav" id="nav" aria-label="Main">
-  <a class="logo" href="#top" aria-label="Abdullah Bin Fahad — home"><b>ABF</b><span>Abdullah<em>.</em></span></a>
+  <a class="logo" href="#top" aria-label="Abdullah Bin Fahad — home"><b>ABF</b><span>Fahad<em>.</em></span></a>
   <div class="links">
     <a href="#founder">Founder</a><a href="#work">Work</a><a href="#about">About</a><a href="#writings">Writings</a><a href="#faq">FAQ</a>
     <a href="https://games.abdullahbinfahad.info/" target="_blank" rel="noopener">Explore More ↗</a>
@@ -441,20 +442,25 @@ footer{border-top:1px solid var(--line);padding:40px 0;margin-top:40px}
     </div>
     <aside class="pcard" data-rv="z" aria-label="Profile summary">
       <div class="pc-top">
-        <img src="assets/abdullahbinfahad.jpg" alt="Abdullah Bin Fahad" width="88" height="88">
-        <div><b>Abdullah Bin Fahad</b><span>Nanjing, China</span><em><i class="live"></i>Open to collaborations</em></div>
+        <div class="pc-ph"><img src="assets/abdullahbinfahad.jpg" alt="Abdullah Bin Fahad" width="96" height="96"></div>
+        <div>
+          <b>Abdullah Bin Fahad</b>
+          <span class="pc-role">Founder · Engineer · Author</span>
+          <em><i class="live"></i>Nanjing, China · open to collaborations</em>
+        </div>
       </div>
-      <ul class="pc-list">
-        <li><span class="pi" style="--c:#F59E0B">◆</span><div><b>Founder · ZCH Sourcing</b><small>China → Europe sourcing agency</small></div></li>
-        <li><span class="pi" style="--c:#22D3EE">◆</span><div><b>B.Sc. Automation Engineering</b><small>Nanjing Tech University · 2025–2029</small></div></li>
-        <li><span class="pi" style="--c:#A78BFA">◆</span><div><b>Now building</b><small>MarketLens AI · ESP32-S3 Smart Calculator</small></div></li>
+      <ul class="pc-rows">
+        <li><span class="ti" style="--g:linear-gradient(135deg,#FBBF24,#F59E0B)"><svg class="ic"><use href="#i-bldg"/></svg></span><div><b>Founder &amp; Lead, ZCH Sourcing</b><small>Buyer-side sourcing for European businesses</small></div></li>
+        <li><span class="ti" style="--g:linear-gradient(135deg,#22D3EE,#0EA5E9)"><svg class="ic"><use href="#i-chip"/></svg></span><div><b>AI &amp; embedded product builder</b><small>MarketLens AI · Smart Calculator · Life OS</small></div></li>
+        <li><span class="ti" style="--g:linear-gradient(135deg,#A78BFA,#7C3AED)"><svg class="ic"><use href="#i-cap"/></svg></span><div><b>Automation Engineering</b><small>Nanjing Tech University · control, robotics, PLC</small></div></li>
+        <li><span class="ti" style="--g:linear-gradient(135deg,#34D399,#059669)"><svg class="ic"><use href="#i-doc"/></svg></span><div><b>Author &amp; speaker</b><small>“Moral Values” · seminars on ethics &amp; thinking</small></div></li>
       </ul>
-      <div class="pc-stats">
-        <div><b>13</b><span>GitHub repos</span></div>
-        <div><b>15+</b><span>Seminars</span></div>
-        <div><b>HSK 4</b><span>Chinese</span></div>
+      <div class="pc-metrics">
+        <div><b>500+</b><span>people reached through seminars</span></div>
+        <div><b>1,000+</b><span>hours of cultural volunteering</span></div>
+        <div><b>30+</b><span>browser games built &amp; shipped</span></div>
       </div>
-      <div class="pc-stack" aria-label="Core stack"><span>Python</span><span>C/C++</span><span>React</span><span>ESP32</span><span>FreeRTOS</span><span>AI</span></div>
+      <p class="pc-lang">Bengali <i>·</i> English <i>·</i> 中文 HSK 4 <i>·</i> Hindi</p>
     </aside>
   </div>
 </header>

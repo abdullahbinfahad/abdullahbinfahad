@@ -13,7 +13,7 @@
     <rect width="560" height="330" fill="#0B1220"/>
     <rect width="560" height="38" fill="#111A2E"/>
     <circle cx="22" cy="19" r="6" fill="#FF5F57"/><circle cx="42" cy="19" r="6" fill="#FEBC2E"/><circle cx="62" cy="19" r="6" fill="#28C840"/>
-    <text x="280" y="24" text-anchor="middle" class="m" font-size="12" fill="#64748B">abdullah@nanjing: ~</text>
+    <text x="280" y="24" text-anchor="middle" class="m" font-size="12" fill="#64748B">fahad@nanjing: ~</text>
 
     <g class="m">
       <!-- each line: typed reveal using a clip rect -->
