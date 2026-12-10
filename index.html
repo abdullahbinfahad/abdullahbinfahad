@@ -1,754 +1,718 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Abdullah Bin Fahad.</title>
-    <link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/abdullahbinfahad/writings/main/assets/uploads/abdullahbinfahad.jpg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #000;
-            --surface: rgba(22, 22, 26, 0.65);
-            --surface-hover: rgba(28, 28, 34, 0.8);
-            --border: rgba(255, 255, 255, 0.06);
-            --border-hover: rgba(255, 255, 255, 0.13);
-            --text: #fff;
-            --text2: #A1A1AA;
-            --text3: #71717A;
-            --cyan: #0EA5E9;
-            --emerald: #10B981;
-            --violet: #8B5CF6;
-            --radius: 24px;
-            --pill: 80px;
-            --spring: cubic-bezier(0.16, 1, 0.3, 1);
-            --font-display: 'Satoshi', 'Inter', system-ui, sans-serif;
-            --font-body: 'Inter', system-ui, sans-serif;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body { background: #000; font-family: var(--font-body); color: var(--text); -webkit-font-smoothing: antialiased; overflow-x: hidden; min-height: 100vh; -webkit-tap-highlight-color: transparent; }
-        #bg3d { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-        .bg-atmos { position: fixed; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(ellipse 900px 700px at 18% -12%, rgba(14,165,233,0.14) 0%, transparent 62%), radial-gradient(ellipse 750px 750px at 80% 40%, rgba(71,85,105,0.11) 0%, transparent 58%), radial-gradient(ellipse 600px 600px at 50% 85%, rgba(6,182,212,0.13) 0%, transparent 58%), radial-gradient(ellipse 450px 450px at 6% 65%, rgba(100,116,139,0.08) 0%, transparent 52%); }
-        .glow-orb { position: fixed; pointer-events: none; z-index: 0; border-radius: 50%; filter: blur(140px); opacity: 0.45; }
-        .glow-orb-1 { width: 720px; height: 720px; background: radial-gradient(circle, rgba(14,165,233,0.26) 0%, transparent 68%); top: -300px; left: -200px; }
-        .glow-orb-2 { width: 560px; height: 560px; background: radial-gradient(circle, rgba(71,85,105,0.20) 0%, transparent 68%); top: 50%; right: -240px; transform: translateY(-50%); }
-        .glow-orb-3 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(6,182,212,0.20) 0%, transparent 68%); bottom: -280px; left: 50%; transform: translateX(-50%); }
-        .glass { background: var(--surface); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border: 1px solid var(--border); border-radius: var(--radius); transition: border-color 0.4s var(--spring), box-shadow 0.4s var(--spring), background 0.4s var(--spring); position: relative; z-index: 1; overflow: hidden; transform: translateZ(0); }
-        .glass:hover { border-color: var(--border-hover); box-shadow: 0 20px 55px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.03) inset; background: var(--surface-hover); }
-        .glass-sm { background: rgba(20,20,24,0.5); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.05); border-radius: 18px; transition: border-color 0.35s var(--spring), background 0.35s var(--spring); transform: translateZ(0); }
-        .glass-sm:hover { border-color: rgba(255,255,255,0.11); background: rgba(26,26,30,0.55); }
-        @keyframes pulse-dot { 0%,100% { box-shadow: 0 0 0 0 rgba(16,185,129,0.8); } 50% { box-shadow: 0 0 0 13px rgba(16,185,129,0); } }
-        .pulse-dot { animation: pulse-dot 2s infinite; width: 8px; height: 8px; border-radius: 50%; background: #10B981; display: inline-block; }
-        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-        .marquee-wrap { overflow: hidden; mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%); -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%); position: relative; z-index: 1; }
-        .marquee-track { display: flex; width: max-content; animation: marquee 30s linear infinite; gap: 2.5rem; will-change: transform; }
-        .marquee-track:hover { animation-play-state: paused; }
-        .marquee-item { flex-shrink: 0; opacity: 0.45; transition: opacity 0.3s; cursor: default; white-space: nowrap; display: flex; align-items: center; gap: 8px; font-weight: 500; }
-        .marquee-item:hover { opacity: 0.85; }
-        .marquee-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--text3); }
-        .btn-pill { display: inline-flex; align-items: center; gap: 7px; padding: 13px 26px; border-radius: var(--pill); font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: all 0.35s var(--spring); text-decoration: none; white-space: nowrap; letter-spacing: 0.01em; border: none; font-family: var(--font-body); }
-        .resume-link, .resume-link * { pointer-events: none; }
-        .resume-link { pointer-events: auto; }
-        .btn-primary { background: #0EA5E9; color: #000; box-shadow: 0 7px 26px rgba(14,165,233,0.28); }
-        .btn-primary:hover { background: #38BDF8; box-shadow: 0 13px 38px rgba(14,165,233,0.42); }
-        .btn-outline { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.22); }
-        .btn-outline:hover { border-color: rgba(255,255,255,0.55); background: rgba(255,255,255,0.04); box-shadow: 0 7px 24px rgba(255,255,255,0.05); }
-        .btn-ghost { background: rgba(14,165,233,0.1); color: #38BDF8; border: 1px solid rgba(14,165,233,0.28); padding: 9px 18px; font-size: 0.82rem; }
-        .btn-ghost:hover { background: rgba(14,165,233,0.2); border-color: rgba(56,189,248,0.55); box-shadow: 0 5px 20px rgba(14,165,233,0.22); color: #7DD3FC; }
-        .btn-games { background: rgba(139,92,246,0.1); color: #A78BFA; border: 1px solid rgba(139,92,246,0.28); padding: 9px 18px; font-size: 0.82rem; }
-        .btn-games:hover { background: rgba(139,92,246,0.2); border-color: rgba(167,139,250,0.55); box-shadow: 0 5px 20px rgba(139,92,246,0.22); color: #C4B5FD; }
-        .nav-link { position: relative; color: var(--text2); text-decoration: none; font-weight: 500; font-size: 0.86rem; transition: color 0.3s; padding-bottom: 3px; }
-        .nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1.5px; background: #fff; transition: width 0.3s var(--spring); border-radius: 2px; }
-        .nav-link:hover { color: #fff; }
-        .nav-link:hover::after { width: 100%; }
-        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.5s var(--spring), opacity 0.4s, padding 0.4s; opacity: 0; color: var(--text2); font-size: 0.9rem; line-height: 1.7; }
-        .faq-item.active .faq-answer { max-height: 300px; opacity: 1; padding-top: 0.7rem; padding-bottom: 0.2rem; }
-        .faq-chevron { transition: transform 0.4s var(--spring); flex-shrink: 0; color: var(--text3); }
-        .faq-item.active .faq-chevron { transform: rotate(180deg); color: #fff; }
-        .mobile-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.96); backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px); z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; opacity: 0; pointer-events: none; transition: opacity 0.4s; cursor: pointer; }
-        .mobile-overlay.open { opacity: 1; pointer-events: auto; }
-        .mobile-overlay a { font-size: 1.5rem; font-weight: 700; font-family: var(--font-display); color: #fff; text-decoration: none; transition: color 0.3s; letter-spacing: -0.01em; cursor: pointer; pointer-events: none; }
-        .mobile-overlay.open a { pointer-events: auto; }
-        .mobile-overlay a:hover { color: #0EA5E9; }
-        .skill-row { margin-bottom: 1rem; }
-        .skill-row .lbl { display: flex; justify-content: space-between; font-weight: 500; font-size: 0.86rem; margin-bottom: 4px; color: var(--text2); }
-        .skill-row .track { height: 7px; background: rgba(255,255,255,0.06); border-radius: 20px; overflow: hidden; }
-        .skill-row .fill { height: 100%; border-radius: 20px; background: linear-gradient(90deg, #0EA5E9, #38BDF8); transition: width 1.2s var(--spring); width: 0; }
-        .skill-row.visible .fill { width: var(--w); }
-        .timeline-wrap { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 2rem; padding: 1.5rem 0.5rem; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; position: relative; z-index: 1; }
-        .timeline-node { flex: 0 0 auto; width: 125px; text-align: center; scroll-snap-align: center; }
-        .timeline-dot { width: 14px; height: 14px; background: #0EA5E9; border-radius: 50%; margin: 0 auto 10px; box-shadow: 0 0 18px rgba(14,165,233,0.55); }
-        .timeline-year { font-weight: 700; color: #38BDF8; font-size: 0.82rem; margin-bottom: 3px; }
-        .timeline-text { color: var(--text3); font-size: 0.76rem; white-space: normal; line-height: 1.3; }
-        input, textarea { background: rgba(20,20,24,0.55); border: 1px solid rgba(255,255,255,0.07); border-radius: 13px; padding: 0.85rem 1rem; color: #fff; font-family: var(--font-body); font-size: 0.9rem; transition: all 0.3s; width: 100%; outline: none; resize: vertical; }
-        input:focus, textarea:focus { border-color: rgba(14,165,233,0.45); box-shadow: 0 0 0 5px rgba(14,165,233,0.06); background: rgba(26,26,30,0.65); }
-        .display { font-family: var(--font-display); font-weight: 900; letter-spacing: -0.03em; line-height: 1.05; }
-        .eyebrow { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.13em; color: var(--text3); margin-bottom: 0.5rem; }
-        .stat-num { font-family: var(--font-display); font-weight: 900; font-size: 1.8rem; line-height: 1; }
-        .stat-lbl { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text3); margin-top: 2px; }
-        .highlight-dot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #fff; margin-right: 9px; box-shadow: 0 0 6px rgba(255,255,255,0.5); vertical-align: middle; flex-shrink: 0; }
-        .case-img { border-radius: 14px; overflow: hidden; background: rgba(30,30,35,0.6); border: 1px solid rgba(255,255,255,0.04); display: flex; align-items: center; justify-content: center; min-height: 220px; }
-        .desktop-only { display: block; }
-        .mobile-only { display: none; }
-        .two-col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-        .philosophy-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-        .hamburger-btn { display: none !important; }
-        #deskNav { display: flex; align-items: center; gap: 1.3rem; margin-left: auto; }
-        @media (max-width: 900px) { .philosophy-cards { grid-template-columns: repeat(2, 1fr); } }
-        @media (max-width: 768px) {
-            .hamburger-btn { display: block !important; }
-            #deskNav { display: none !important; }
-            .desktop-only { display: none !important; }
-            .mobile-only { display: block !important; }
-            .btn-pill { padding: 11px 20px; font-size: 0.8rem; }
-            .timeline-node { width: 105px; }
-            .stat-num { font-size: 1.4rem; }
-            .glass { padding: 1.4rem !important; }
-            .case-img { min-height: 160px; }
-            .about-edu-grid { grid-template-columns: 1fr !important; gap: 2.5rem !important; }
-            .hero-flex { flex-direction: column !important; text-align: center !important; gap: 1.5rem !important; }
-            .hero-flex>div:last-child { text-align: center !important; }
-            .hero-flex h1 { font-size: clamp(2rem, 9vw, 3rem) !important; }
-            .hero-flex .btn-row { justify-content: center !important; }
-            footer>div { flex-direction: column !important; gap: 6px !important; }
-            .two-col-grid { grid-template-columns: 1fr !important; gap: 2rem !important; }
-            .philosophy-cards { grid-template-columns: 1fr !important; }
-        }
-        @media (max-width:700px) {
-            #work article>div { grid-template-columns: 1fr !important; gap: 1.5rem !important; }
-            #work article { padding: 1.4rem !important; }
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdullah Bin Fahad — Founder of ZCH Sourcing · AI, Embedded & Automation Engineer</title>
+<meta name="description" content="Abdullah Bin Fahad (明远) — Founder of ZCH Sourcing and Automation Engineering student at Nanjing Tech University. Building AI products, embedded devices and web platforms.">
+<meta name="author" content="Abdullah Bin Fahad">
+<meta name="theme-color" content="#05070D">
+<link rel="canonical" href="https://abdullahbinfahad.info/">
+<link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/abdullahbinfahad/writings/main/assets/uploads/abdullahbinfahad.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Abdullah Bin Fahad — Founder · Engineer · Builder">
+<meta property="og:description" content="Founder of ZCH Sourcing. Building AI products, embedded devices and web platforms from Nanjing, China.">
+<meta property="og:url" content="https://abdullahbinfahad.info/">
+<meta property="og:image" content="https://raw.githubusercontent.com/abdullahbinfahad/writings/main/assets/uploads/abdullahbinfahad.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Abdullah Bin Fahad","alternateName":"明远","url":"https://abdullahbinfahad.info","image":"https://raw.githubusercontent.com/abdullahbinfahad/writings/main/assets/uploads/abdullahbinfahad.jpg","jobTitle":"Founder, ZCH Sourcing","worksFor":{"@type":"Organization","name":"ZCH Sourcing","url":"https://zchsourcing.com"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Nanjing Tech University"},"address":{"@type":"PostalAddress","addressLocality":"Nanjing","addressCountry":"CN"},"email":"mailto:abdullahbinfahad.abf@gmail.com","sameAs":["https://github.com/abdullahbinfahad","https://cv.abdullahbinfahad.info","https://zchsourcing.com","https://posts.abdullahbinfahad.info"]}</script>
+<style>
+:root{
+  --bg:#05070D;--bg2:#0A0F1C;--card:rgba(255,255,255,.035);--card2:rgba(255,255,255,.06);--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
+  --t1:#F1F5F9;--t2:#A3AEC2;--t3:#64748B;--cy:#22D3EE;--vi:#A78BFA;--em:#34D399;--go:#F59E0B;--pk:#F472B6;
+  --sans:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"JetBrains Mono","Fira Code",ui-monospace,Consolas,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);--r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--sans);background:var(--bg);color:var(--t1);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+::selection{background:rgba(34,211,238,.3)}
+.wrap{width:min(1160px,calc(100% - 40px));margin:0 auto}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-        /* ===== Floating doodle stream ===== */
-        @keyframes pulse-amber { 0%,100% { box-shadow: 0 0 0 0 rgba(245,158,11,0.75); } 50% { box-shadow: 0 0 0 10px rgba(245,158,11,0); } }
-        @keyframes doodle-travel {
-            0%   { transform: translate3d(-20vw, 0, 0); }
-            100% { transform: translate3d(120vw, 0, 0); }
-        }
-        @keyframes doodle-bob {
-            0%, 100% { transform: translateY(0); }
-            50%      { transform: translateY(-14px); }
-        }
-        @keyframes doodle-spin { to { transform: rotate(360deg); } }
-        @keyframes doodle-sway { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+/* background layers */
+#net{position:fixed;inset:0;z-index:0;pointer-events:none}
+.aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(90px);opacity:.55}
+.aurora i{position:absolute;border-radius:50%;animation:drift 24s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:46vw;height:46vw;left:5%;top:0;background:radial-gradient(circle,rgba(34,211,238,.35),transparent 65%)}
+.aurora i:nth-child(2){width:42vw;height:42vw;right:0;top:25%;background:radial-gradient(circle,rgba(139,92,246,.35),transparent 65%);animation-duration:30s}
+.aurora i:nth-child(3){width:38vw;height:38vw;left:30%;bottom:0;background:radial-gradient(circle,rgba(16,185,129,.25),transparent 65%);animation-duration:34s}
+@keyframes drift{to{transform:translate(8vw,-6vh) scale(1.15)}}
+.gridbg{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+.cursor{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(34,211,238,.09),transparent 60%);transition:opacity .3s;opacity:0}
+.progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:100;background:linear-gradient(90deg,var(--cy),var(--vi),var(--em))}
+main,header,footer{position:relative;z-index:2}
 
-        .doodle-space {
-            position: relative;
-            width: 100%;
-            height: 140px; /* Reduced from 320px to tighten the gap */
-            overflow: hidden;
-        }
-        .doodle {
-            position: absolute;
-            top: var(--y, 20%);
-            left: 0;
-            color: #6b7280;
-            opacity: 0;
-            animation: doodle-travel var(--dur, 30s) linear infinite;
-            animation-delay: var(--delay, 0s);
-            will-change: transform;
-            transition: opacity 1s ease var(--d, 0s), color 0.4s ease;
-        }
-        .doodle-space.drawn .doodle { opacity: 0.55; }
-        .doodle-in {
-            display: block;
-            animation: doodle-bob var(--fd, 7s) ease-in-out infinite;
-            animation-delay: var(--fdelay, 0s);
-            transition: filter 0.45s ease, color 0.4s ease;
-        }
-        .doodle svg { display: block; overflow: visible; }
-        .doodle [pathLength] {
-            stroke-dasharray: 1;
-            stroke-dashoffset: 1;
-            transition: stroke-dashoffset 1.8s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s);
-        }
-        .doodle-space.drawn .doodle [pathLength] { stroke-dashoffset: 0; }
-        .doodle:hover { color: #38BDF8; }
-        .doodle:hover .doodle-in { filter: drop-shadow(0 0 10px rgba(56,189,248,0.55)); }
-        .doodle-spin { animation: doodle-spin 26s linear infinite; transform-origin: 50% 50%; }
-        .doodle-sway { animation: doodle-sway 5.5s ease-in-out infinite; transform-origin: 50% 80%; }
+/* nav */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;width:min(1160px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 10px 10px 20px;border-radius:18px;border:1px solid transparent;transition:background .35s,border-color .35s,backdrop-filter .35s,padding .35s}
+.nav.solid{background:rgba(8,11,20,.72);border-color:var(--line);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5)}
+.logo{font-weight:900;font-size:20px;letter-spacing:-.04em;display:flex;align-items:center;gap:10px}
+.logo b{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:13px;background:linear-gradient(135deg,var(--cy),var(--vi));color:#05070D;letter-spacing:0}
+.logo span em{font-style:normal;color:var(--cy)}
+.links{display:flex;gap:4px;align-items:center}
+.links a{font-size:14px;color:var(--t2);padding:8px 13px;border-radius:10px;transition:.2s}
+.links a:hover,.links a.on{color:var(--t1);background:var(--card2)}
+.navcta{display:flex;gap:8px;align-items:center}
+.btn{position:relative;display:inline-flex;align-items:center;gap:9px;font:600 14.5px var(--sans);padding:12px 20px;border-radius:14px;border:1px solid var(--line2);background:var(--card);color:var(--t1);cursor:pointer;transition:transform .25s var(--ease),background .25s,border-color .25s,box-shadow .25s;white-space:nowrap}
+.btn:hover{background:var(--card2);border-color:rgba(255,255,255,.25);transform:translateY(-2px)}
+.btn.pri{background:linear-gradient(135deg,#22D3EE,#818CF8);color:#05070D;border:0;box-shadow:0 10px 30px -10px rgba(34,211,238,.6)}
+.btn.pri:hover{box-shadow:0 16px 40px -12px rgba(34,211,238,.8)}
+.btn.gold{background:linear-gradient(135deg,#FBBF24,#F59E0B);color:#10251F;border:0;box-shadow:0 10px 30px -12px rgba(245,158,11,.7)}
+.btn.sm{padding:9px 15px;font-size:13.5px;border-radius:12px}
+.burger{display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--t1);cursor:pointer}
+.mob{position:fixed;inset:0;z-index:55;background:rgba(5,7,13,.96);backdrop-filter:blur(20px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;font-size:22px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .3s}
+.mob.open{opacity:1;pointer-events:auto}
+.mob a:hover{color:var(--cy)}
 
-        @media (max-width: 768px) {
-            .doodle-space { height: 100px; } /* Further reduced for mobile */
-            .doodle[data-hide="m"] { display: none; }
-            .doodle svg { width: 38px; height: 38px; }
-            #smartCalcCard { padding: 2.9rem 1.4rem 1.4rem !important; }
-        }
-    </style>
+/* hero */
+.hero{min-height:100vh;display:grid;align-items:center;padding:130px 0 70px}
+.hgrid{display:grid;grid-template-columns:1.25fr .9fr;gap:60px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:#A7F3D0;padding:7px 14px 7px 10px;border-radius:999px;background:rgba(16,37,31,.6);border:1px solid rgba(52,211,153,.35)}
+.live{width:8px;height:8px;border-radius:50%;background:var(--em);box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.eyebrow{font:600 13px var(--mono);color:var(--cy);letter-spacing:.06em;margin:22px 0 14px;text-transform:uppercase}
+h1{font-size:clamp(2.5rem,5.4vw,4.5rem);line-height:1.02;font-weight:900;letter-spacing:-.045em}
+.grad{background:linear-gradient(100deg,#fff 0%,#A5F3FC 30%,#C4B5FD 60%,#6EE7B7 90%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 8s linear infinite}
+@keyframes sheen{to{background-position:200% 0}}
+.rot{display:block;font-size:clamp(1.15rem,2.2vw,1.6rem);font-weight:600;margin-top:22px;color:var(--t2);letter-spacing:-.01em;min-height:1.6em}
+.rot b{color:var(--t1);font-weight:700}
+.rot .caret{display:inline-block;width:3px;height:1.05em;background:var(--cy);margin-left:3px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{font-size:clamp(1rem,1.3vw,1.12rem);color:var(--t2);max-width:560px;margin-top:16px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.trust{display:flex;flex-wrap:wrap;gap:22px;margin-top:38px;color:var(--t3);font-size:13px}
+.trust span{display:flex;align-items:center;gap:8px}
+.trust .ic{color:var(--cy);width:16px;height:16px}
+
+.orbit{position:relative;aspect-ratio:1;width:min(440px,100%);margin-inline:auto}
+.ring{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(34,211,238,.25);animation:spin 40s linear infinite}
+.ring.r2{inset:11%;border:1px solid rgba(167,139,250,.22);border-style:solid;animation-duration:28s;animation-direction:reverse}
+.ring.r3{inset:-9%;border-color:rgba(52,211,153,.12);animation-duration:60s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring .sat{position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--cy);box-shadow:0 0 18px var(--cy)}
+.ring.r2 .sat{background:var(--vi);box-shadow:0 0 18px var(--vi);top:auto;bottom:-6px}
+.ring.r3 .sat{background:var(--em);box-shadow:0 0 18px var(--em)}
+.face{position:absolute;inset:21%;border-radius:50%;padding:4px;background:conic-gradient(from 0deg,var(--cy),var(--vi),var(--em),var(--cy));animation:spin 8s linear infinite;box-shadow:0 30px 80px -20px rgba(34,211,238,.45)}
+.face img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:4px solid var(--bg);animation:spin 8s linear infinite reverse}
+.chip{position:absolute;display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:14px;font-size:13px;font-weight:600;background:rgba(10,15,28,.8);border:1px solid var(--line2);backdrop-filter:blur(10px);box-shadow:0 14px 30px -12px rgba(0,0,0,.6);animation:bob 6s ease-in-out infinite}
+.chip i{width:8px;height:8px;border-radius:50%}
+.chip.c1{top:6%;left:-4%}.chip.c1 i{background:var(--go)}
+.chip.c2{top:44%;right:-10%;animation-delay:-2s}.chip.c2 i{background:var(--cy)}
+.chip.c3{bottom:6%;left:2%;animation-delay:-4s}.chip.c3 i{background:var(--vi)}
+@keyframes bob{50%{transform:translateY(-12px)}}
+
+/* marquee */
+.marquee{padding:26px 0;border-block:1px solid var(--line);overflow:hidden;background:linear-gradient(90deg,var(--bg),transparent 12%,transparent 88%,var(--bg))}
+.track{display:flex;gap:14px;width:max-content;animation:mq 45s linear infinite}
+.track.rev{animation-direction:reverse;animation-duration:55s;margin-top:14px}
+.marquee:hover .track{animation-play-state:paused}
+.track span{font-size:14px;font-weight:600;color:var(--t2);padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
+.track span b{color:var(--cy);margin-right:6px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section.s{padding:110px 0}
+.kick{display:inline-flex;align-items:center;gap:10px;font:600 12.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cy)}
+.kick::before{content:"";width:26px;height:1px;background:currentColor}
+h2{font-size:clamp(2rem,4.2vw,3.3rem);font-weight:850;font-weight:800;letter-spacing:-.035em;line-height:1.08;margin-top:14px}
+.sub{color:var(--t2);max-width:620px;margin-top:14px;font-size:1.05rem}
+.card{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border-radius:var(--r);overflow:hidden;transition:border-color .3s,transform .4s var(--ease)}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(500px circle at var(--mx,50%) var(--my,50%),rgba(34,211,238,.10),transparent 45%);opacity:0;transition:opacity .3s}
+.card:hover::before{opacity:1}
+.card:hover{border-color:var(--line2)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:0}
+.stat{padding:24px 20px;text-align:left}
+.stat b{display:block;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:850;font-weight:800;letter-spacing:-.04em;background:linear-gradient(120deg,#fff,#A5F3FC);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:13px;color:var(--t3)}
+
+/* founder */
+.zch{display:grid;grid-template-columns:1.05fr 1fr;gap:0;margin-top:50px;border-color:rgba(52,211,153,.25);background:linear-gradient(135deg,rgba(16,37,31,.85),rgba(7,20,15,.85))}
+.zch .l{padding:46px 44px}
+.zbadge{display:inline-flex;gap:8px;align-items:center;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#FDE68A;padding:6px 12px;border-radius:999px;border:1px solid rgba(245,158,11,.45);background:rgba(245,158,11,.08)}
+.zch h3{font-size:clamp(2rem,3.6vw,2.9rem);font-weight:900;letter-spacing:-.035em;margin-top:18px;line-height:1.05}
+.zch h3 em{font-style:normal;background:linear-gradient(90deg,#FDE68A,#F59E0B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.zch p{color:#B7CFC6;margin-top:14px;max-width:480px}
+.svc{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.svc li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#DCEFE7;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(52,211,153,.15)}
+.svc .ic{color:var(--em);margin-top:2px}
+.zch .r{position:relative;min-height:420px;border-left:1px solid rgba(52,211,153,.15);background:radial-gradient(circle at 60% 40%,rgba(52,211,153,.18),transparent 60%)}
+.zch svg.map{position:absolute;inset:0;width:100%;height:100%}
+.steps{position:absolute;left:24px;right:24px;bottom:24px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.steps div{font-size:12.5px;font-weight:700;text-align:center;padding:11px 6px;border-radius:12px;background:rgba(18,58,47,.75);border:1px solid rgba(52,211,153,.18);color:#CFE9DF;transition:.4s}
+.steps div.on{border-color:var(--em);color:#fff;background:rgba(16,185,129,.25);box-shadow:0 0 24px -6px rgba(52,211,153,.7)}
+.steps small{display:block;font-weight:500;color:#7FA79A;font-size:11px;margin-top:2px}
+
+/* projects */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:50px}
+.p{padding:30px;display:flex;flex-direction:column;gap:14px;min-height:320px;transform-style:preserve-3d}
+.p.w4{grid-column:span 4}.p.w3{grid-column:span 3}.p.w2{grid-column:span 2}
+.p .tagl{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.12em;display:flex;align-items:center;gap:8px}
+.p .tagl i{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+.p h3{font-size:1.65rem;font-weight:800;letter-spacing:-.03em}
+.p p{color:var(--t2);font-size:14.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--t2)}
+.plinks{display:flex;flex-wrap:wrap;gap:16px;margin-top:auto;font-size:14px;font-weight:600}
+.plinks a{display:inline-flex;align-items:center;gap:6px;color:var(--t1);transition:.2s}
+.plinks a:hover{color:var(--cy);gap:9px}
+.plinks .muted{color:var(--t3);font-weight:500}
+.vis{position:relative;height:150px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.25);overflow:hidden}
+/* mini visuals */
+.v-os{display:grid;grid-template-columns:repeat(14,1fr);grid-auto-rows:30px;gap:6px;padding:16px;align-content:center}
+.v-os i{border-radius:5px;background:rgba(34,211,238,.1);animation:fill 4s ease-in-out infinite}
+@keyframes fill{0%,100%{background:rgba(34,211,238,.08)}50%{background:rgba(34,211,238,.55)}}
+.v-bx svg,.v-ml svg{width:100%;height:100%}
+.v-ml .barz{position:absolute;left:18px;right:18px;bottom:16px;top:16px;display:flex;align-items:flex-end;gap:8px}
+.v-ml .barz i{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--vi),rgba(167,139,250,.15));animation:grow 3s var(--ease) infinite alternate;transform-origin:bottom}
+@keyframes grow{from{transform:scaleY(.35)}}
+.v-calc{display:grid;place-items:center}
+.dev{width:110px;height:128px;border-radius:16px;background:#0B1220;border:2px solid rgba(96,165,250,.5);padding:9px;display:grid;grid-template-rows:42px 1fr;gap:7px;box-shadow:0 0 30px -8px rgba(96,165,250,.6)}
+.dev .scr{border-radius:6px;background:linear-gradient(135deg,#0E7490,#1D4ED8);display:flex;align-items:flex-end;justify-content:flex-end;padding:4px 7px;font:700 15px var(--mono);color:#fff;overflow:hidden}
+.dev .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.dev .keys i{border-radius:3px;background:rgba(96,165,250,.18);animation:key 3.2s infinite}
+@keyframes key{0%,90%,100%{background:rgba(96,165,250,.18)}95%{background:#60A5FA}}
+.v-ai{padding:16px;display:flex;flex-direction:column;gap:8px;font-size:12.5px}
+.v-ai .b{max-width:80%;padding:7px 11px;border-radius:12px;opacity:0;animation:msg 6s infinite}
+.v-ai .u{align-self:flex-end;background:rgba(244,114,182,.18);border:1px solid rgba(244,114,182,.3)}
+.v-ai .a{background:var(--card2);border:1px solid var(--line)}
+.v-ai .b:nth-child(2){animation-delay:1s}.v-ai .b:nth-child(3){animation-delay:2s}
+@keyframes msg{0%{opacity:0;transform:translateY(6px)}10%,85%{opacity:1;transform:none}100%{opacity:0}}
+.v-games{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:16px}
+.v-games i{border-radius:10px;display:grid;place-items:center;font-size:22px;background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.2);animation:bob 4s ease-in-out infinite}
+.v-games i:nth-child(odd){animation-delay:-2s}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:50px}
+.about .card{padding:32px}
+.about h3{font-size:1.15rem;font-weight:750;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.about h3 .ic{width:34px;height:34px;padding:7px;border-radius:10px;color:#05070D;background:linear-gradient(135deg,var(--cy),var(--vi))}
+.bio{font-size:1.08rem;color:var(--t2);line-height:1.75}
+.bio b{color:var(--t1)}
+.tl{list-style:none;position:relative;padding-left:22px}
+.tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--cy),var(--vi),transparent)}
+.tl li{position:relative;margin-bottom:18px}
+.tl li::before{content:"";position:absolute;left:-22px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--cy)}
+.tl b{display:block}.tl small{color:var(--cy);font:600 12px var(--mono)}.tl p{color:var(--t2);font-size:14px}
+.ach{list-style:none;display:grid;gap:10px}
+.ach li{display:flex;gap:12px;font-size:14.5px;color:var(--t2)}
+.ach li b{color:var(--t1)}
+.ach .ic{color:var(--em);margin-top:3px}
+.sk{margin-bottom:15px}
+.sk .row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:7px}
+.sk .row span{color:var(--t3);font-size:12.5px}
+.sk .bar{height:7px;border-radius:9px;background:rgba(255,255,255,.06);overflow:hidden}
+.sk .bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--cy),var(--vi));transition:width 1.6s var(--ease)}
+.in .sk .bar i{width:var(--w)}
+
+.langs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.langs div{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.langs b{display:block;font-size:14.5px}.langs span{font-size:12.5px;color:var(--cy)}
+/* philosophy */
+.phil{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px}
+.phil .card{padding:28px}
+.phil .n{font:700 13px var(--mono);color:var(--t3)}
+.phil h4{font-size:1.2rem;font-weight:700;margin:40px 0 8px;letter-spacing:-.02em}
+.phil p{color:var(--t2);font-size:14.5px}
+.phil .card:hover{transform:translateY(-6px)}
+.quote{margin-top:44px;padding:34px 40px;font-size:clamp(1.2rem,2.2vw,1.6rem);font-weight:600;letter-spacing:-.02em;line-height:1.4;border-left:3px solid var(--cy)}
+.quote span{color:var(--t3);font-size:14px;display:block;margin-top:10px;font-weight:500;letter-spacing:0}
+
+/* writings */
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.post{display:flex;flex-direction:column}
+.cover{height:190px;position:relative;overflow:hidden}
+.cover .g{position:absolute;inset:0;transition:transform .8s var(--ease)}
+.post:hover .cover .g{transform:scale(1.08) rotate(1deg)}
+.cover .glyph{position:absolute;right:20px;bottom:10px;font-size:84px;font-weight:900;color:rgba(255,255,255,.12);letter-spacing:-.05em}
+.post .t{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.post small{font:600 12px var(--mono);color:var(--cy);text-transform:uppercase;letter-spacing:.1em}
+.post h4{font-size:1.15rem;font-weight:700;letter-spacing:-.02em;line-height:1.35}
+.post .go{margin-top:auto;color:var(--t2);font-size:14px;font-weight:600}
+.post:hover .go{color:var(--cy)}
+
+/* faq + contact */
+.two{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start}
+.faq{margin-top:34px;display:grid;gap:10px}
+.q{border:1px solid var(--line);border-radius:16px;background:var(--card);transition:.3s}
+.q button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;font-weight:600;font-size:15px}
+.q button:focus-visible{outline:2px solid var(--cy);border-radius:16px}
+.q .pm{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--card2);transition:transform .4s var(--ease);flex:none}
+.q .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.q .ans>div{overflow:hidden;color:var(--t2);font-size:14.5px;padding:0 20px}
+.q.open{border-color:var(--line2);background:var(--card2)}
+.q.open .ans{grid-template-rows:1fr}.q.open .ans>div{padding-bottom:18px}
+.q.open .pm{transform:rotate(45deg);color:var(--cy)}
+.contact{padding:36px;margin-top:34px}
+.f{display:grid;gap:14px}
+.f .r2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f input,.f textarea{width:100%;font:15px var(--sans);color:var(--t1);background:rgba(0,0,0,.3);border:1px solid var(--line2);border-radius:14px;padding:14px 16px;outline:none;transition:.25s;resize:vertical}
+.f input:focus,.f textarea:focus{border-color:var(--cy);box-shadow:0 0 0 4px rgba(34,211,238,.12)}
+.f .send{justify-self:end}
+.msg{font-size:14px;min-height:1.2em}
+.cinfo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+.cinfo a,.cinfo span{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--t2);padding:10px 12px;border-radius:12px;border:1px solid var(--line);transition:.2s;word-break:break-all}
+.cinfo a:hover{color:var(--t1);border-color:var(--cy)}
+.cinfo .ic{color:var(--cy)}
+
+footer{border-top:1px solid var(--line);padding:40px 0;margin-top:40px}
+.fgrid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center;color:var(--t3);font-size:14px}
+.fgrid nav{display:flex;flex-wrap:wrap;gap:18px}
+.fgrid a:hover{color:var(--cy)}
+.big{font-size:clamp(3rem,12vw,10rem);font-weight:900;letter-spacing:-.06em;line-height:.9;text-align:center;margin-bottom:30px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0));-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+
+/* reveal */
+[data-rv]{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+[data-rv].in{opacity:1;transform:none}
+[data-rv="l"]{transform:translateX(-30px)}[data-rv="r"]{transform:translateX(30px)}[data-rv="z"]{transform:scale(.94)}
+
+@media (max-width:1020px){
+  .links{display:none}.burger{display:grid;place-items:center}.navcta .btn{display:none}
+  .hgrid{grid-template-columns:1fr;gap:50px}.orbit{width:min(340px,80%)}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .zch{grid-template-columns:1fr}.zch .r{border-left:0;border-top:1px solid rgba(52,211,153,.15);min-height:360px}
+  .bento{grid-template-columns:1fr 1fr}.p.w4,.p.w3,.p.w2{grid-column:span 2}
+  .about,.two{grid-template-columns:1fr}.phil{grid-template-columns:1fr 1fr}.posts{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .wrap{width:calc(100% - 28px)}section.s{padding:80px 0}
+  .stats{grid-template-columns:1fr 1fr}.phil{grid-template-columns:1fr}.svc{grid-template-columns:1fr}
+  .zch .l{padding:30px 24px}.contact{padding:24px}.f .r2,.cinfo{grid-template-columns:1fr}
+  .chip.c2{right:-4%}.p{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  [data-rv]{opacity:1;transform:none}.sk .bar i{width:var(--w)}#net{display:none}
+}
+</style>
 </head>
 <body>
-    <canvas id="bg3d"></canvas>
-    <div class="bg-atmos"></div>
-    <div class="glow-orb glow-orb-1"></div>
-    <div class="glow-orb glow-orb-2"></div>
-    <div class="glow-orb glow-orb-3"></div>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="gridbg" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
 
-    <nav style="position:fixed;top:0;left:0;width:100%;z-index:90;padding:12px 16px;">
-        <div class="glass-sm" style="max-width:1100px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;border-radius:60px;">
-            <a href="#" style="font-family:var(--font-display);font-weight:900;font-size:1.25rem;color:#fff;text-decoration:none;letter-spacing:-0.02em;">ABF<span style="color:#38BDF8;">.</span></a>
-            <div id="deskNav">
-                <a href="#work" class="nav-link">Work</a>
-                <a href="#about" class="nav-link">About me</a>
-                <a href="#blog" class="nav-link">Blog</a>
-                <a href="#faq" class="nav-link">FAQ</a>
-                <a href="https://posts.abdullahbinfahad.info/" target="_blank" rel="noopener noreferrer" class="btn-pill btn-ghost"> Writings <span class="ext-arrow">↗</span></a>
-                <a href="https://games.abdullahbinfahad.info/" target="_blank" rel="noopener noreferrer" class="btn-pill btn-games"> Explore More <span class="ext-arrow">↗</span></a>
-                <a href="#contact" class="btn-pill btn-primary" style="padding:10px 20px;font-size:0.82rem;">Contact me</a>
-            </div>
-            <button id="hamBtn" aria-label="Menu" class="hamburger-btn" style="background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer;z-index:110;"><span id="hamIcon">☰</span></button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2m12 4v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-bldg" viewBox="0 0 24 24"><path d="M4 21V5l8-3v19M12 9h8v12M4 21h16M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/></symbol>
+</svg>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="logo" href="#top" aria-label="Abdullah Bin Fahad — home"><b>ABF</b><span>Abdullah<em>.</em></span></a>
+  <div class="links">
+    <a href="#founder">Founder</a><a href="#work">Work</a><a href="#about">About</a><a href="#writings">Writings</a><a href="#faq">FAQ</a>
+    <a href="https://games.abdullahbinfahad.info/" target="_blank" rel="noopener">Explore More ↗</a>
+  </div>
+  <div class="navcta">
+    <a class="btn sm" href="https://cv.abdullahbinfahad.info/" target="_blank" rel="noopener">Resume</a>
+    <a class="btn sm pri" href="#contact">Book a Call</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</nav>
+<div class="mob" id="mob">
+  <a href="#founder">Founder</a><a href="#work">Work</a><a href="#about">About</a><a href="#writings">Writings</a><a href="#faq">FAQ</a>
+  <a href="https://posts.abdullahbinfahad.info/" target="_blank" rel="noopener">✍️ Writings ↗</a>
+  <a href="https://games.abdullahbinfahad.info/" target="_blank" rel="noopener">🎮 Explore More ↗</a>
+  <a href="https://cv.abdullahbinfahad.info/" target="_blank" rel="noopener">📄 Resume ↗</a>
+  <a class="btn pri" href="#contact">Book a Call</a>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap hgrid">
+    <div>
+      <span class="pill" data-rv><span class="live"></span>Available for collaborations · Nanjing, China</span>
+      <p class="eyebrow" data-rv>Founder · ZCH Sourcing — Automation Engineering</p>
+      <h1 data-rv><span class="grad">Building technology</span><br>that expands human potential.</h1>
+      <span class="rot" data-rv>I build <b id="rot">AI-powered products</b><span class="caret"></span></span>
+      <p class="lead" data-rv>I'm Abdullah Bin Fahad (明远) — founder of ZCH Sourcing and an Automation Engineering student at Nanjing Tech University. I turn ideas into practical products: AI platforms, embedded devices, web systems and the supply chains that connect China with Europe.</p>
+      <div class="ctas" data-rv>
+        <a class="btn pri mag" href="#contact">Get in Touch <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a class="btn mag" href="https://cv.abdullahbinfahad.info/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-doc"/></svg>View Resume</a>
+        <a class="btn gold mag" href="https://zchsourcing.com" target="_blank" rel="noopener"><svg class="ic"><use href="#i-bldg"/></svg>ZCH Sourcing</a>
+      </div>
+      <div class="trust" data-rv>
+        <span><svg class="ic"><use href="#i-cap"/></svg>Nanjing Tech University</span>
+        <span><svg class="ic"><use href="#i-chip"/></svg>ESP32 · FreeRTOS · AI</span>
+        <span><svg class="ic"><use href="#i-star"/></svg>15+ seminars · 500+ attendees</span>
+      </div>
+    </div>
+    <div class="orbit" data-rv="z" aria-hidden="true">
+      <div class="ring r3"><span class="sat"></span></div>
+      <div class="ring"><span class="sat"></span></div>
+      <div class="ring r2"><span class="sat"></span></div>
+      <div class="face"><img src="https://raw.githubusercontent.com/abdullahbinfahad/writings/main/assets/uploads/abdullahbinfahad.jpg" alt="" width="260" height="260"></div>
+      <div class="chip c1"><i></i>Founder · ZCH Sourcing</div>
+      <div class="chip c2"><i></i>AI &amp; Embedded</div>
+      <div class="chip c3"><i></i>中文 HSK 4</div>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="marquee" aria-label="Skills">
+  <div class="track" id="mq1"></div>
+  <div class="track rev" id="mq2"></div>
+</div>
+
+<section class="s" style="padding-bottom:0">
+  <div class="wrap stats">
+    <div class="card stat" data-rv><b data-count="3" data-suf="+">3+</b><span>Years of development</span></div>
+    <div class="card stat" data-rv><b data-count="20" data-suf="+">20+</b><span>Technologies &amp; tools</span></div>
+    <div class="card stat" data-rv><b data-count="6" data-suf="+">6+</b><span>Products &amp; projects</span></div>
+    <div class="card stat" data-rv><b data-count="15" data-suf="+">15+</b><span>Seminars delivered</span></div>
+    <div class="card stat" data-rv><b data-count="4">4</b><span>Languages spoken</span></div>
+    <div class="card stat" data-rv><b>∞</b><span>Curiosity</span></div>
+  </div>
+</section>
+
+<section class="s" id="founder">
+  <div class="wrap">
+    <span class="kick" data-rv>Founder spotlight</span>
+    <h2 data-rv>From factory floor to<br><span class="grad">European doorstep.</span></h2>
+    <p class="sub" data-rv>I founded ZCH Sourcing to give European businesses someone on <em>their</em> side in China — so they can compare options and verify suppliers before they commit.</p>
+
+    <article class="card zch" data-rv="z">
+      <div class="l">
+        <span class="zbadge">★ Founder &amp; Lead</span>
+        <h3>ZCH <em>Sourcing</em></h3>
+        <p>A buyer-side China sourcing agency for European buyers — handling the full journey from supplier discovery to delivery, in English, Spanish and Chinese.</p>
+        <ul class="svc">
+          <li><svg class="ic"><use href="#i-check"/></svg>Supplier research &amp; factory verification</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Sample coordination &amp; negotiation</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>AQL quality inspections</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>EU import compliance &amp; customs</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Door-to-door logistics planning</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Multilingual web platform</li>
+        </ul>
+        <div class="ctas">
+          <a class="btn gold mag" href="https://zchsourcing.com" target="_blank" rel="noopener">Visit zchsourcing.com <svg class="ic"><use href="#i-arrow"/></svg></a>
+          <a class="btn mag" href="mailto:contact@zchsourcing.com"><svg class="ic"><use href="#i-mail"/></svg>contact@zchsourcing.com</a>
         </div>
-    </nav>
+      </div>
+      <div class="r" aria-hidden="true">
+        <svg class="map" viewBox="0 0 500 420" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <pattern id="dt" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#1F4D3F"/></pattern>
+            <linearGradient id="rt" x1="0" x2="1"><stop offset="0" stop-color="#FBBF24"/><stop offset="1" stop-color="#34D399"/></linearGradient>
+          </defs>
+          <rect width="500" height="420" fill="url(#dt)" opacity=".6"/>
+          <path d="M60 120c22-28 70-38 98-22s20 44 2 56-10 38-36 44-58-8-68-34-8-28 4-44z" fill="#123A2F"/>
+          <path d="M270 70c52-20 134-10 168 20s18 78-12 98-76 34-120 22-72-38-64-78 10-52 28-62z" fill="#123A2F"/>
+          <path id="route" d="M380 150 C 320 20, 170 20, 110 120" fill="none" stroke="url(#rt)" stroke-width="3" stroke-dasharray="7 9">
+            <animate attributeName="stroke-dashoffset" from="0" to="-32" dur="1.2s" repeatCount="indefinite"/>
+          </path>
+          <circle cx="110" cy="120" r="8" fill="#FBBF24"><animate attributeName="r" values="8;22;8" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0;.9" dur="2.4s" repeatCount="indefinite"/></circle>
+          <circle cx="110" cy="120" r="7" fill="#FBBF24"/>
+          <text x="110" y="158" text-anchor="middle" fill="#FDE68A" font-size="14" font-weight="800" font-family="Segoe UI,Arial">EUROPE</text>
+          <circle cx="380" cy="150" r="8" fill="#34D399"><animate attributeName="r" values="8;22;8" dur="2.4s" begin="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0;.9" dur="2.4s" begin="1.2s" repeatCount="indefinite"/></circle>
+          <circle cx="380" cy="150" r="7" fill="#34D399"/>
+          <text x="380" y="188" text-anchor="middle" fill="#A7F3D0" font-size="14" font-weight="800" font-family="Segoe UI,Arial">CHINA</text>
+          <g>
+            <rect x="-14" y="-9" width="28" height="18" rx="3" fill="#F59E0B" stroke="#10251F" stroke-width="2"/>
+            <path d="M-7 -9v18M0 -9v18M7 -9v18" stroke="#10251F" stroke-width="1.2"/>
+            <animateMotion dur="6s" repeatCount="indefinite" rotate="auto" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".45 0 .55 1"><mpath href="#route"/></animateMotion>
+          </g>
+        </svg>
+        <div class="steps" id="steps">
+          <div class="on">Source<small>find suppliers</small></div>
+          <div>Verify<small>audit factories</small></div>
+          <div>Inspect<small>AQL checks</small></div>
+          <div>Deliver<small>door to door</small></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
 
-    <div class="mobile-overlay" id="mobMenu">
-        <a href="#work">Work</a><a href="#about">About</a><a href="#blog">Blog</a><a href="#faq">FAQ</a>
-        <a href="https://posts.abdullahbinfahad.info/" target="_blank" rel="noopener noreferrer" style="color:#38BDF8;display:inline-flex;align-items:center;gap:6px;">✍️ Writings <span style="font-size:0.7em;">↗</span></a>
-        <a href="https://games.abdullahbinfahad.info/" target="_blank" rel="noopener noreferrer" style="color:#A78BFA;display:inline-flex;align-items:center;gap:6px;">🎮 Explore More <span style="font-size:0.7em;">↗</span></a>
-        <a href="#contact" class="btn-pill btn-primary" style="font-size:1rem;padding:14px 30px;">Book a Call</a>
+<section class="s" id="work" style="padding-top:20px">
+  <div class="wrap">
+    <span class="kick" data-rv>Selected work</span>
+    <h2 data-rv>Projects &amp; products</h2>
+    <p class="sub" data-rv>Software, AI, automation and embedded systems I'm building — from idea to something people can use.</p>
+
+    <div class="bento">
+      <article class="card p w4 tilt" data-rv>
+        <span class="tagl" style="color:var(--cy)"><i></i>Personal life system</span>
+        <h3>Life OS</h3>
+        <p>A personal system for everything that matters — capture, organize and track goals, projects, habits and journal in one place, with a public journal view and cross-device sync.</p>
+        <div class="vis v-os" aria-hidden="true" id="osgrid"></div>
+        <div class="tags"><span>React</span><span>TypeScript</span><span>Tailwind</span><span>Supabase</span></div>
+        <div class="plinks"><a href="https://abdullahbinfahad.github.io/life-os/" target="_blank" rel="noopener">Explore project ↗</a><a href="https://github.com/abdullahbinfahad/life-os" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </article>
+      <article class="card p w2 tilt" data-rv>
+        <span class="tagl" style="color:var(--vi)"><i></i>AI platform</span>
+        <h3>MarketLens AI</h3>
+        <p>AI decision support for cross-border e-commerce — market intelligence, consumer insights, product research and business analysis in one workflow.</p>
+        <div class="vis v-ml" aria-hidden="true"><div class="barz"><i style="height:45%"></i><i style="height:70%;animation-delay:-.6s"></i><i style="height:55%;animation-delay:-1.2s"></i><i style="height:90%;animation-delay:-1.8s"></i><i style="height:65%;animation-delay:-2.4s"></i></div></div>
+        <div class="plinks"><a href="https://www.marketlens-ai.com" target="_blank" rel="noopener">Explore project ↗</a></div>
+      </article>
+      <article class="card p w3 tilt" data-rv>
+        <span class="tagl" style="color:var(--em)"><i></i>P2P transport &amp; trust</span>
+        <h3>BridgeX</h3>
+        <p>Connects people who need to send legitimate items or documents with verified travelers who have spare luggage space — matched by route, time, category and capacity, with secure handovers and delivery confirmation.</p>
+        <div class="vis v-bx" aria-hidden="true">
+          <svg viewBox="0 0 400 150"><path id="bxr" d="M40 110 Q 200 -10 360 100" fill="none" stroke="rgba(52,211,153,.5)" stroke-width="2" stroke-dasharray="5 7"/><circle cx="40" cy="110" r="9" fill="#34D399"/><circle cx="360" cy="100" r="9" fill="#22D3EE"/><text x="40" y="138" text-anchor="middle" fill="#A3AEC2" font-size="12" font-family="Segoe UI,Arial">Origin</text><text x="360" y="128" text-anchor="middle" fill="#A3AEC2" font-size="12" font-family="Segoe UI,Arial">Destination</text><g><circle r="7" fill="#fff"/><animateMotion dur="3.5s" repeatCount="indefinite"><mpath href="#bxr"/></animateMotion></g></svg>
+        </div>
+        <div class="tags"><span>P2P Platform</span><span>Trust &amp; Verification</span><span>Matching</span></div>
+        <div class="plinks"><a href="https://bridgex-q2h5.onrender.com/" target="_blank" rel="noopener">Explore project ↗</a><a href="https://github.com/abdullahbinfahad/BridgeX/tree/main" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </article>
+      <article class="card p w3 tilt" data-rv>
+        <span class="tagl" style="color:#60A5FA"><i></i>EdTech · Embedded</span>
+        <h3>Smart Calculator</h3>
+        <p>A multifunctional educational device for children and students — calculation, learning, communication, productivity and intelligent assistance on a compact ESP32-S3 platform.</p>
+        <div class="vis v-calc" aria-hidden="true"><div class="dev"><div class="scr" id="calc">42</div><div class="keys"><i></i><i style="animation-delay:.4s"></i><i style="animation-delay:.8s"></i><i style="animation-delay:1.2s"></i><i style="animation-delay:1.6s"></i><i style="animation-delay:2s"></i><i style="animation-delay:2.4s"></i><i style="animation-delay:2.8s"></i></div></div></div>
+        <div class="tags"><span>ESP32-S3</span><span>FreeRTOS</span><span>LVGL</span><span>IoT</span><span>AI</span></div>
+        <div class="plinks"><span class="muted">Hardware &amp; software product concept</span></div>
+      </article>
+      <article class="card p w2 tilt" data-rv>
+        <span class="tagl" style="color:var(--pk)"><i></i>Local-first AI</span>
+        <h3>Local AI Assistant</h3>
+        <p>A private assistant with Ollama chat and PDF tools — your data never leaves your machine.</p>
+        <div class="vis v-ai" aria-hidden="true"><div class="b u">Summarize this PDF</div><div class="b a">Here are the 3 key points…</div><div class="b u">Thanks! 🙌</div></div>
+        <div class="plinks"><a href="https://github.com/abdullahbinfahad/personal-assistant-local-ai-agent" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </article>
+      <article class="card p w2 tilt" data-rv>
+        <span class="tagl" style="color:#FB923C"><i></i>Web · Play</span>
+        <h3>Online Fun Games</h3>
+        <p>30+ free browser mini-games built from scratch in HTML, CSS and JavaScript.</p>
+        <div class="vis v-games" aria-hidden="true"><i>🎮</i><i>🧩</i><i>🏓</i><i>🎯</i></div>
+        <div class="plinks"><a href="https://games.abdullahbinfahad.info/" target="_blank" rel="noopener">Play now ↗</a><a href="https://github.com/abdullahbinfahad/Online-Fun-Games" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </article>
+      <article class="card p w2 tilt" data-rv>
+        <span class="tagl" style="color:#2DD4BF"><i></i>Software · Web</span>
+        <h3>Digital Products &amp; Platforms</h3>
+        <p>A growing collection of web apps, experimental tools and platforms — a 1,100+ joke multilingual site, an open innovation lab, a PHP/MySQL admin panel and more.</p>
+        <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>MySQL</span></div>
+        <div class="plinks"><a href="https://github.com/abdullahbinfahad" target="_blank" rel="noopener">View development work ↗</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="about">
+  <div class="wrap">
+    <span class="kick" data-rv>About me</span>
+    <h2 data-rv>Engineer, founder,<br><span class="grad">lifelong learner.</span></h2>
+    <div class="about">
+      <div class="card" data-rv="l">
+        <h3><svg class="ic"><use href="#i-user"/></svg>Who I am</h3>
+        <p class="bio">I'm <b>Abdullah Bin Fahad</b>, an Automation Engineering student at <b>Nanjing Tech University</b> and the founder of <b>ZCH Sourcing</b>. I'm passionate about building <b>AI-powered software</b>, <b>intelligent systems</b> and <b>digital products</b> that solve real-world problems. I believe <b>knowing how to think is more valuable than knowing what to think</b> — and that curiosity drives innovation.</p>
+        <h3 style="margin-top:30px"><svg class="ic"><use href="#i-cap"/></svg>Education</h3>
+        <ul class="tl">
+          <li><small>2025 – 2029 · expected</small><b>B.Sc. Automation Engineering</b><p>Nanjing Tech University, China · Control Systems, Robotics, PLC, Sensors, C/C++</p></li>
+          <li><small>2022 – 2024</small><b>Higher Secondary Certificate (Science)</b><p>Bhola Government College, Bangladesh</p></li>
+          <li><small>2020 – 2022</small><b>Secondary School Certificate (Science)</b><p>Dhaligour Nagar Secondary School, Bangladesh</p></li>
+        </ul>
+        <h3 style="margin-top:26px"><svg class="ic"><use href="#i-user"/></svg>Languages</h3>
+        <div class="langs">
+          <div><b>Bengali</b><span>Native</span></div>
+          <div><b>English</b><span>Professional</span></div>
+          <div><b>中文 Chinese</b><span>HSK 4</span></div>
+          <div><b>Hindi</b><span>Conversational</span></div>
+        </div>
+      </div>
+      <div style="display:grid;gap:22px">
+        <div class="card" data-rv="r">
+          <h3><svg class="ic"><use href="#i-star"/></svg>Key achievements</h3>
+          <ul class="ach">
+            <li><svg class="ic"><use href="#i-check"/></svg><span><b>Founded ZCH Sourcing</b>, a China sourcing agency for European buyers.</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Built AI-powered applications, web platforms, embedded systems and IoT solutions, including <b>MarketLens AI</b> and the <b>Smart Calculator</b>.</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Author of <b>“Moral Values”</b>, exploring philosophy, ethics and critical thinking.</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Delivered <b>15+ moral seminars</b> reaching <b>500+ attendees</b> (95% positive feedback).</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Volunteered <b>1,000+ hours</b> in cultural exchange, presenting Bangladeshi heritage to <b>2,000+ visitors</b>.</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Organized an <b>IoT home-automation demo</b> at a science fair for 300+ students and faculty.</span></li>
+          </ul>
+        </div>
+        <div class="card skills" data-rv="r">
+          <h3><svg class="ic"><use href="#i-chip"/></svg>Technical expertise</h3>
+          <div class="sk"><div class="row">Frontend Development (HTML, CSS, JavaScript)<span>Advanced</span></div><div class="bar"><i style="--w:88%"></i></div></div>
+          <div class="sk"><div class="row">Python Programming<span>Advanced</span></div><div class="bar"><i style="--w:85%"></i></div></div>
+          <div class="sk"><div class="row">Embedded Systems &amp; IoT (ESP32, Arduino)<span>Advanced</span></div><div class="bar"><i style="--w:84%"></i></div></div>
+          <div class="sk"><div class="row">Automation &amp; Control Systems<span>Advanced</span></div><div class="bar"><i style="--w:80%"></i></div></div>
+          <div class="sk"><div class="row">AI Integration &amp; Prompt Engineering<span>Advanced</span></div><div class="bar"><i style="--w:86%"></i></div></div>
+          <div class="sk"><div class="row">Git, GitHub &amp; Version Control<span>Advanced</span></div><div class="bar"><i style="--w:82%"></i></div></div>
+          <div class="sk"><div class="row">MySQL &amp; Database Design<span>Intermediate</span></div><div class="bar"><i style="--w:62%"></i></div></div>
+          <div class="sk" style="margin:0"><div class="row">Technical Writing &amp; Documentation<span>Advanced</span></div><div class="bar"><i style="--w:87%"></i></div></div>
+        </div>
+      </div>
     </div>
 
-    <section style="position:relative;z-index:10;padding:150px 16px 80px;">
-        <div class="hero-flex" style="max-width:1050px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:4rem;">
-            <div style="position:relative;flex:0 0 auto;">
-                <div style="width:150px;height:150px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#0EA5E9,#475569);"><img src="https://raw.githubusercontent.com/abdullahbinfahad/writings/main/assets/uploads/abdullahbinfahad.jpg" alt="Abdullah Bin Fahad" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" loading="eager"></div>
-                <div style="position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);background:#0a0a0a;border:1px solid rgba(255,255,255,.14);border-radius:50px;padding:6px 13px;display:flex;align-items:center;gap:6px;"><span class="pulse-dot"></span><span style="font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#10B981;">Available</span></div>
-            </div>
-            <div style="flex:1;max-width:760px;text-align:left;">
-                <p class="eyebrow">Abdullah Bin Fahad · Automation Engineering</p>
-                <h1 class="display" style="font-size:clamp(2.2rem,5.2vw,4.4rem);"><span style="background:linear-gradient(180deg,#fff,#cbd5e1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Building technology</span> <span style="background:linear-gradient(135deg,#0EA5E9,#475569);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">that expands human potential.</span></h1>
-                <p style="color:var(--text2);margin:1rem 0 1.5rem;">I build AI-powered products, intelligent web platforms, and automation systems that turn ideas into practical solutions for real-world problems.</p>
-                <div class="btn-row" style="display:flex;gap:12px;"><a href="#contact" class="btn-pill btn-primary">Get in Touch</a><a id="resumeLink" style="position:relative;z-index:20;" class="btn-pill btn-outline resume-link" href="https://cv.abdullahbinfahad.info/" target="_blank" rel="noopener noreferrer" aria-label="View resume in a new tab"><span>View Resume</span><span class="ext-arrow" aria-hidden="true">↗</span></a></div>
-            </div>
+    <div class="phil">
+      <div class="card" data-rv><span class="n">01</span><h4>Think independently</h4><p>Challenge assumptions and develop original ideas.</p></div>
+      <div class="card" data-rv><span class="n">02</span><h4>Stay curious</h4><p>Continuous learning drives innovation.</p></div>
+      <div class="card" data-rv><span class="n">03</span><h4>Build responsibly</h4><p>Technology should respect people and society.</p></div>
+      <div class="card" data-rv><span class="n">04</span><h4>Create impact</h4><p>Solve real-world challenges through scalable solutions.</p></div>
+    </div>
+    <blockquote class="card quote" data-rv>“Technology should empower people, not replace them.”<span>— My philosophy: curiosity, critical thinking and ethical engineering.</span></blockquote>
+  </div>
+</section>
+
+<section class="s" id="writings" style="padding-top:20px">
+  <div class="wrap">
+    <span class="kick" data-rv>Latest writings</span>
+    <h2 data-rv>Thoughts on life, ethics &amp; ideas</h2>
+    <div class="posts">
+      <a class="card post" data-rv href="https://posts.abdullahbinfahad.info/at-a-certain-point-neither-happiness-nor-sorrow-holds-any-meaning-where-life-itself-is-an-illusion/" target="_blank" rel="noopener">
+        <div class="cover"><div class="g" style="background:radial-gradient(circle at 25% 30%,#22D3EE55,transparent 50%),radial-gradient(circle at 80% 70%,#8B5CF655,transparent 55%),#0A1222"></div><span class="glyph">∅</span></div>
+        <div class="t"><small>Philosophical essay</small><h4>At a Certain Point, Neither Happiness Nor Sorrow Holds Any Meaning</h4><span class="go">Read article ↗</span></div>
+      </a>
+      <a class="card post" data-rv href="https://posts.abdullahbinfahad.info/illusion-of-existence/" target="_blank" rel="noopener">
+        <div class="cover"><div class="g" style="background:radial-gradient(circle at 70% 30%,#34D39955,transparent 50%),radial-gradient(circle at 20% 80%,#22D3EE44,transparent 55%),#07140F"></div><span class="glyph">অ</span></div>
+        <div class="t"><small>Existential reflection</small><h4 lang="bn">অস্তিত্বের ভ্রম: আপনি কি শুধুই একটি কল্পিত পরিচয়?</h4><span class="go">Read article ↗</span></div>
+      </a>
+      <a class="card post" data-rv href="https://posts.abdullahbinfahad.info/how-love-really-looks-like/" target="_blank" rel="noopener">
+        <div class="cover"><div class="g" style="background:radial-gradient(circle at 30% 40%,#F472B655,transparent 50%),radial-gradient(circle at 80% 70%,#F59E0B44,transparent 55%),#1A0B16"></div><span class="glyph">♡</span></div>
+        <div class="t"><small>Relationships</small><h4>How Love Really Looks Like</h4><span class="go">Read article ↗</span></div>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:34px" data-rv><a class="btn mag" href="https://posts.abdullahbinfahad.info/" target="_blank" rel="noopener">View all writings <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>
+
+<section class="s" id="faq" style="padding-top:20px">
+  <div class="wrap two">
+    <div>
+      <span class="kick" data-rv>Questions</span>
+      <h2 data-rv>Frequently asked</h2>
+      <div class="faq" id="faqlist">
+        <div class="q" data-rv><button aria-expanded="false">What do you work on?<span class="pm">+</span></button><div class="ans"><div>I work across AI-powered software, web development, automation, embedded systems, IoT and digital product development — and I run ZCH Sourcing, a China sourcing agency for European buyers.</div></div></div>
+        <div class="q" data-rv><button aria-expanded="false">What is ZCH Sourcing?<span class="pm">+</span></button><div class="ans"><div>ZCH Sourcing is the agency I founded to help European businesses source from China: supplier research and verification, samples, quality inspections and logistics planning. Visit <a href="https://zchsourcing.com" style="color:var(--cy)">zchsourcing.com</a>.</div></div></div>
+        <div class="q" data-rv><button aria-expanded="false">What technologies do you use?<span class="pm">+</span></button><div class="ans"><div>Python, C/C++, HTML, CSS, JavaScript, TypeScript, React, Supabase, MySQL, Git and GitHub, plus ESP32, Arduino, FreeRTOS, LVGL and other tools for AI, automation and embedded development.</div></div></div>
+        <div class="q" data-rv><button aria-expanded="false">What are you currently studying?<span class="pm">+</span></button><div class="ans"><div>A Bachelor's degree in Automation Engineering at Nanjing Tech University in China, focused on automation, intelligent systems and practical engineering.</div></div></div>
+        <div class="q" data-rv><button aria-expanded="false">Are you open to collaborations?<span class="pm">+</span></button><div class="ans"><div>Yes — I'm open to meaningful collaborations in software, AI, automation, embedded systems, research, sourcing and technology-driven projects.</div></div></div>
+        <div class="q" data-rv><button aria-expanded="false">Where are you based?<span class="pm">+</span></button><div class="ans"><div>Nanjing, China — studying at Nanjing Tech University and building projects with a global perspective.</div></div></div>
+      </div>
+    </div>
+    <div id="contact">
+      <span class="kick" data-rv>📬 Contact</span>
+      <h2 data-rv>Let's work <span class="grad">together.</span></h2>
+      <div class="card contact" data-rv="z">
+        <form class="f" id="form" action="https://formspree.io/f/meajaqdz" method="POST">
+          <div class="r2">
+            <input type="text" name="name" placeholder="Your name" required autocomplete="name" aria-label="Your name">
+            <input type="email" name="email" placeholder="Email address" required autocomplete="email" aria-label="Email address">
+          </div>
+          <textarea name="message" rows="5" placeholder="Tell me about your project…" required aria-label="Message"></textarea>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span class="msg" id="fmsg" role="status"></span><button class="btn pri send" type="submit">Send message <svg class="ic"><use href="#i-arrow"/></svg></button></div>
+        </form>
+        <div class="cinfo">
+          <a href="mailto:abdullahbinfahad.abf@gmail.com"><svg class="ic"><use href="#i-mail"/></svg>abdullahbinfahad.abf@gmail.com</a>
+          <a href="https://github.com/abdullahbinfahad" target="_blank" rel="noopener"><svg class="ic"><use href="#i-gh"/></svg>github.com/abdullahbinfahad</a>
+          <a href="tel:+8618105180247"><svg class="ic"><use href="#i-phone"/></svg>+86 181 0518 0247</a>
+          <span><svg class="ic"><use href="#i-pin"/></svg>Nanjing, China</span>
         </div>
-    </section>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
 
-    <section style="position:relative;z-index:10;padding:25px 0 50px;">
-        <p style="text-align:center;font-size:0.64rem;text-transform:uppercase;letter-spacing:0.14em;color:var(--text3);margin-bottom:1rem;">Skills & Experience</p>
-        <div class="marquee-wrap"><div class="marquee-track">
-            <span class="marquee-item"><span class="marquee-dot"></span>Frontend Development</span><span class="marquee-item"><span class="marquee-dot"></span>HTML5</span><span class="marquee-item"><span class="marquee-dot"></span>CSS3</span><span class="marquee-item"><span class="marquee-dot"></span>JavaScript</span><span class="marquee-item"><span class="marquee-dot"></span>Python</span><span class="marquee-item"><span class="marquee-dot"></span>MySQL</span><span class="marquee-item"><span class="marquee-dot"></span>Git & GitHub</span><span class="marquee-item"><span class="marquee-dot"></span>Responsive Web Design</span><span class="marquee-item"><span class="marquee-dot"></span>UI/UX Design</span><span class="marquee-item"><span class="marquee-dot"></span>Arduino</span><span class="marquee-item"><span class="marquee-dot"></span>ESP32</span><span class="marquee-item"><span class="marquee-dot"></span>Embedded Systems</span><span class="marquee-item"><span class="marquee-dot"></span>FreeRTOS</span><span class="marquee-item"><span class="marquee-dot"></span>LVGL</span><span class="marquee-item"><span class="marquee-dot"></span>IoT</span><span class="marquee-item"><span class="marquee-dot"></span>AI Integration</span><span class="marquee-item"><span class="marquee-dot"></span>Automation Engineering</span><span class="marquee-item"><span class="marquee-dot"></span>Technical Writing</span><span class="marquee-item"><span class="marquee-dot"></span>Journalism</span><span class="marquee-item"><span class="marquee-dot"></span>Video Editing</span>
-            <span class="marquee-item"><span class="marquee-dot"></span>Frontend Development</span><span class="marquee-item"><span class="marquee-dot"></span>HTML5</span><span class="marquee-item"><span class="marquee-dot"></span>CSS3</span><span class="marquee-item"><span class="marquee-dot"></span>JavaScript</span><span class="marquee-item"><span class="marquee-dot"></span>Python</span><span class="marquee-item"><span class="marquee-dot"></span>MySQL</span><span class="marquee-item"><span class="marquee-dot"></span>Git & GitHub</span><span class="marquee-item"><span class="marquee-dot"></span>Responsive Web Design</span><span class="marquee-item"><span class="marquee-dot"></span>UI/UX Design</span><span class="marquee-item"><span class="marquee-dot"></span>Arduino</span><span class="marquee-item"><span class="marquee-dot"></span>ESP32</span><span class="marquee-item"><span class="marquee-dot"></span>Embedded Systems</span><span class="marquee-item"><span class="marquee-dot"></span>FreeRTOS</span><span class="marquee-item"><span class="marquee-dot"></span>LVGL</span><span class="marquee-item"><span class="marquee-dot"></span>IoT</span><span class="marquee-item"><span class="marquee-dot"></span>AI Integration</span><span class="marquee-item"><span class="marquee-dot"></span>Automation Engineering</span><span class="marquee-item"><span class="marquee-dot"></span>Technical Writing</span><span class="marquee-item"><span class="marquee-dot"></span>Journalism</span><span class="marquee-item"><span class="marquee-dot"></span>Video Editing</span>
-        </div></div>
-    </section>
+<footer>
+  <div class="wrap">
+    <div class="big" aria-hidden="true">ABDULLAH</div>
+    <div class="fgrid">
+      <p>© <span id="yr">2026</span> Abdullah Bin Fahad · 明远. All rights reserved.</p>
+      <nav aria-label="Footer">
+        <a href="https://zchsourcing.com" target="_blank" rel="noopener">ZCH Sourcing</a>
+        <a href="https://cv.abdullahbinfahad.info/" target="_blank" rel="noopener">Resume</a>
+        <a href="https://posts.abdullahbinfahad.info/" target="_blank" rel="noopener">Writings</a>
+        <a href="https://games.abdullahbinfahad.info/" target="_blank" rel="noopener">Games</a>
+        <a href="https://github.com/abdullahbinfahad" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </div>
+</footer>
 
-    <section id="work" style="position:relative;z-index:10;padding:70px 16px;max-width:1000px;margin:0 auto;">
-        <div style="text-align:center;margin-bottom:3rem;"><p class="eyebrow">Selected Work</p><h2 class="display" style="font-size:clamp(1.8rem,4vw,3rem);margin:0.5rem 0 0.8rem;">Projects & Products</h2><p style="color:var(--text2);max-width:620px;margin:0 auto;line-height:1.7;font-size:.95rem;">Some of the software, AI, automation, and embedded systems that i'm working on.</p></div>
-        <!-- life-os Project Card -->
-        <article class="glass" style="padding:2rem;margin-bottom:1.5rem;overflow:hidden;"><div style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:2.5rem;align-items:center;"><div><div style="display:flex;align-items:center;gap:8px;margin-bottom:.7rem;"><span style="width:8px;height:8px;border-radius:50%;background:#F97316;box-shadow:0 0 12px rgba(249,115,22,.6);"></span><span style="color:#F97316;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;">Personal Life System</span></div><h3 style="font-family:var(--font-display);font-weight:900;font-size:clamp(1.6rem,3vw,2.1rem);margin:0 0 .7rem;color:#fff;">Life OS</h3><p style="color:var(--text2);line-height:1.75;margin:0 0 1.2rem;font-size:.92rem;">A personal system for everything that matters — capture, organize, and track goals, projects, habits, and journal in one place, with a public journal view and cross-device sync. Built with React, TypeScript, Tailwind, and Supabase.</p><div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:1.4rem;"><span class="glass-sm" style="padding:6px 11px;border-radius:50px;font-size:.7rem;">React</span><span class="glass-sm" style="padding:6px 11px;border-radius:50px;font-size:.7rem;">TypeScript</span><span class="glass-sm" style="padding:6px 11px;border-radius:50px;font-size:.7rem;">Supabase</span><span class="glass-sm" style="padding:6px 11px;border-radius:50px;font-size:.7rem;">Goals & Habits</span></div><div style="display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center;"><a href="https://abdullahbinfahad.github.io/life-os/" target="_blank" rel="noopener noreferrer" style="color:#F97316;font-weight:600;text-decoration:none;font-size:.84rem;display:inline-flex;align-items:center;gap:5px;">Explore Project <span class="ext-arrow">↗</span></a><a href="https://github.com/abdullahbinfahad/life-os" target="_blank" rel="noopener noreferrer" style="color:#F97316;font-weight:600;text-decoration:none;font-size:.84rem;display:inline-flex;align-items:center;gap:5px;">Open Source on GitHub <span class="ext-arrow">↗</span></a><span style="color:var(--text3);font-size:.75rem;">Independent Project</span></div></div><div class="case-img" style="min-height:230px;background:radial-gradient(circle at center,rgba(249,115,22,.12),rgba(249,115,22,.02) 55%,transparent 75%);border:1px solid rgba(249,115,22,.10);"><div style="width:82%;max-width:330px;padding:1rem;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(15,15,18,.65);box-shadow:0 20px 50px rgba(0,0,0,.25);"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;"><span style="font-size:.65rem;color:var(--text3);">LIFE OS · TODAY</span><span style="width:7px;height:7px;border-radius:50%;background:#F97316;"></span></div><div style="height:7px;width:70%;border-radius:10px;background:rgba(249,115,22,.25);margin-bottom:9px;"></div><div style="height:7px;width:45%;border-radius:10px;background:rgba(255,255,255,.08);margin-bottom:9px;"></div><div style="height:7px;width:82%;border-radius:10px;background:rgba(255,255,255,.06);margin-bottom:1rem;"></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;"><div style="height:45px;border-radius:7px;background:rgba(249,115,22,.08);"></div><div style="height:45px;border-radius:7px;background:rgba(249,115,22,.06);"></div><div style="height:45px;border-radius:7px;background:rgba(249,115,22,.04);"></div></div></div></div></div></article>
-        <!-- End life-os Project Card -->
-        <!-- ZCH Sourcing Project Card -->
-        <article class="glass" style="padding:2rem;margin-bottom:1.5rem;overflow:hidden;"><div style="display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);gap:2.5rem;align-items:center;"><div class="case-img" style="min-height:230px;background:radial-gradient(circle at center,rgba(59,130,246,.12),rgba(59,130,246,.02) 55%,transparent 75%);border:1px solid rgba(59,130,246,.10);"><div style="width:82%;max-width:330px;padding:1rem;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(15,15,18,.65);box-shadow:0 20px 50px rgba(0,0,0,.25);"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;"><span style="font-size:.65rem;color:var(--text3);">SOURCING · CN → EU</span><span style="width:7px;height:7px;border-radius:50%;background:#3B82F6;"></span></div><div style="display:flex;align-items:center;gap:6px;margin-bottom:10px;"><div style="width:8px;height:8px;border-radius:50%;background:#3B82F6;"></div><div style="flex:1;height:2px;background:linear-gradient(90deg,#3B82F6,rgba(59,130,246,.2));"></div><div style="width:8px;height:8px;border-radius:50%;background:#fff;"></div></div><div style="display:flex;justify-content:space-between;margin-bottom:1rem;"><span style="font-size:.6rem;color:var(--text3);">China Factory</span><span style="font-size:.6rem;color:var(--text3);">Europe Buyer</span></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;"><div style="height:45px;border-radius:7px;background:rgba(59,130,246,.08);"></div><div style="height:45px;border-radius:7px;background:rgba(59,130,246,.06);"></div><div style="height:45px;border-radius:7px;background:rgba(59,130,246,.04);"></div></div></div></div><div><div style="display:flex;align-items:center;gap:8px;margin-bottom:.7rem;"><span style="width:8px;height:8px;border-radius:50%;background:#3B82F6;box-shadow:0 0 12px rgba(59,130,246,.6);"></span><span style="color:#3B82F6;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;">Sourcing · China → Europe</span></div><h3 style="font-family:var(--font-display);font-weight:900;font-size:clamp(1.6rem,3vw,2.1rem);margin:0 0 .7rem;color:#fff;">ZCH Sourcing</h3><p style="color:var(--text2);line-height:1.75;margin:0 0 1.2rem;font-size:.92rem;">A sourcing agency platform connecting European buyers with root-level manufacturers in China — supplier verification, negotiation, AQL quality control, EU import compliance, customs, and door-to-door logistics, handled end to end.</p><div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:1.4rem;"><span class="glass-sm" style="padding:6px 11px;border-radius:50px;font-size:.7rem;">Sourcing</span><span class="glass-sm" style="padding:6px 11px;border-radius:50px;font-size:.7rem;">Supplier Verification</span><span class="glass-sm" style="padding:6px 11px;border-radius:50px;font-size:.7rem;">Quality Control</span><span class="glass-sm" style="padding:6px 11px;border-radius:50px;font-size:.7rem;">Logistics</span></div><div style="display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center;"><a href="https://github.com/sejotta/web-zch-sourcing" target="_blank" rel="noopener noreferrer" style="color:#3B82F6;font-weight:600;text-decoration:none;font-size:.84rem;display:inline-flex;align-items:center;gap:5px;">Open Source on GitHub <span class="ext-arrow">↗</span></a><span style="color:var(--text3);font-size:.75rem;">Sourcing Business</span></div></div></div></article>
-        <!-- End ZCH Sourcing Project Card -->
-        <!-- BridgeX Project Card -->
-        <article class="glass" style="padding:2rem;margin-bottom:1.5rem;overflow:hidden;">
-            <div style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:2.5rem;align-items:center;">
-                <div>
-                    <div style="display:flex;align-items:center;gap:8px;margin-bottom:.7rem;">
-                        <span style="width:8px;height:8px;border-radius:50%;background:#14B8A6;box-shadow:0 0 12px rgba(20,184,166,.6);"></span>
-                        <span style="color:#14B8A6;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;">P2P Transport & Trust Platform</span>
-                    </div>
-                    <h3 style="font-family:var(--font-display);font-weight:900;font-size:clamp(1.6rem,3vw,2.1rem);margin:0 0 .7rem;color:#fff;">BridgeX</h3>
-                    <p style="color:var(--text2);line-height:1.75;margin:0 0 1.2rem;font-size:.92rem;">A peer-to-peer item carrying and trusted collaboration platform connecting users who need to send legitimate personal items or documents with verified travelers who have spare luggage space. Supporting domestic and cross-border scenarios, it matches users by route, time, item category, and capacity, enabling secure pickups, handovers, delivery confirmations, and feedback.</p>
-                    <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:1.4rem;">
-                        <span class="glass-sm" style="padding:6px 11px;border-radius:50px;font-size:.7rem;">P2P Platform</span>
-                        <span class="glass-sm" style="padding:6px 11px;border-radius:50px;font-size:.7rem;">Trust & Verification</span>
-                        <span class="glass-sm" style="padding:6px 11px;border-radius:50px;font-size:.7rem;">Cross-Border</span>
-                        <span class="glass-sm" style="padding:6px 11px;border-radius:50px;font-size:.7rem;">Matching Algorithm</span>
-                    </div>
-                    <div style="display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center;">
-                        <a href="https://bridgex-q2h5.onrender.com/" target="_blank" rel="noopener noreferrer" style="color:#14B8A6;font-weight:600;text-decoration:none;font-size:.84rem;display:inline-flex;align-items:center;gap:5px;">Explore Project <span class="ext-arrow">↗</span></a>
-                        <a href="https://github.com/abdullahbinfahad/BridgeX/tree/main" target="_blank" rel="noopener noreferrer" style="color:#14B8A6;font-weight:600;text-decoration:none;font-size:.84rem;display:inline-flex;align-items:center;gap:5px;">Open Source on GitHub <span class="ext-arrow">↗</span></a>
-                        <span style="color:var(--text3);font-size:.75rem;">Independent Project</span>
-                    </div>
-                </div>
-                <div class="case-img" style="min-height:230px;background:radial-gradient(circle at center,rgba(20,184,166,.12),rgba(20,184,166,.02) 55%,transparent 75%);border:1px solid rgba(20,184,166,.10);">
-                    <div style="width:82%;max-width:330px;padding:1rem;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(15,15,18,.65);box-shadow:0 20px 50px rgba(0,0,0,.25);">
-                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
-                            <span style="font-size:.65rem;color:var(--text3);">BRIDGEX · P2P MATCH</span>
-                            <span style="width:7px;height:7px;border-radius:50%;background:#14B8A6;"></span>
-                        </div>
-                        <div style="display:flex;align-items:center;gap:6px;margin-bottom:10px;">
-                            <div style="width:8px;height:8px;border-radius:50%;background:#14B8A6;"></div>
-                            <div style="flex:1;height:2px;background:linear-gradient(90deg,#14B8A6,rgba(20,184,166,.2));"></div>
-                            <div style="width:8px;height:8px;border-radius:50%;background:#fff;"></div>
-                        </div>
-                        <div style="display:flex;justify-content:space-between;margin-bottom:1rem;">
-                            <span style="font-size:.6rem;color:var(--text3);">Origin</span>
-                            <span style="font-size:.6rem;color:var(--text3);">Destination</span>
-                        </div>
-                        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;">
-                            <div style="height:45px;border-radius:7px;background:rgba(20,184,166,.08);"></div>
-                            <div style="height:45px;border-radius:7px;background:rgba(20,184,166,.06);"></div>
-                            <div style="height:45px;border-radius:7px;background:rgba(20,184,166,.04);"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </article>
-        <!-- End BridgeX Project Card -->
-        <article class="glass" style="padding:2rem;margin-bottom:1.5rem;overflow:hidden;"><div style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:2.5rem;align-items:center;"><div><div style="display:flex;align-items:center;gap:8px;margin-bottom:.7rem;"><span style="width:8px;height:8px;border-radius:50%;background:#0EA5E9;box-shadow:0 0 12px rgba(14,165,233,.6);"></span><span style="color:#0EA5E9;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;">AI Platform</span></div><h3 style="font-family:var(--font-display);font-weight:900;font-size:clamp(1.6rem,3vw,2.1rem);margin:0 0 .7rem;color:#fff;">MarketLens AI</h3><p style="color:var(--text2);line-height:1.75;margin:0 0 1.2rem;font-size:.92rem;">An AI-powered decision-support platform for cross-border e-commerce. Designed to combine market intelligence, consumer insights, product research, and business analysis into a unified workflow.</p><div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:1.4rem;"><span class="glass-sm" style="padding:6px 11px;border-radius:50px;font-size:.7rem;">AI</span><span class="glass-sm" style="padding:6px 11px;border-radius:50px;font-size:.7rem;">Market Intelligence</span><span class="glass-sm" style="padding:6px 11px;border-radius:50px;font-size:.7rem;">Data Analysis</span><span class="glass-sm" style="padding:6px 11px;border-radius:50px;font-size:.7rem;">E-Commerce</span></div><div style="display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center;"><a href="https://www.marketlens-ai.com" target="_blank" rel="noopener noreferrer" style="color:#0EA5E9;font-weight:600;text-decoration:none;font-size:.84rem;display:inline-flex;align-items:center;gap:5px;">Explore Project <span class="ext-arrow">↗</span></a><span style="color:var(--text3);font-size:.75rem;">Independent Project</span></div></div><div class="case-img" style="min-height:230px;background:radial-gradient(circle at center,rgba(14,165,233,.12),rgba(14,165,233,.02) 55%,transparent 75%);border:1px solid rgba(14,165,233,.10);"><div style="width:82%;max-width:330px;padding:1rem;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(15,15,18,.65);box-shadow:0 20px 50px rgba(0,0,0,.25);"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;"><span style="font-size:.65rem;color:var(--text3);">MARKET INTELLIGENCE</span><span style="width:7px;height:7px;border-radius:50%;background:#0EA5E9;"></span></div><div style="height:7px;width:75%;border-radius:10px;background:rgba(14,165,233,.25);margin-bottom:9px;"></div><div style="height:7px;width:55%;border-radius:10px;background:rgba(255,255,255,.08);margin-bottom:9px;"></div><div style="height:7px;width:88%;border-radius:10px;background:rgba(255,255,255,.06);margin-bottom:1rem;"></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;"><div style="height:45px;border-radius:7px;background:rgba(14,165,233,.08);"></div><div style="height:45px;border-radius:7px;background:rgba(14,165,233,.06);"></div><div style="height:45px;border-radius:7px;background:rgba(14,165,233,.04);"></div></div></div></div></div></article>
-        <article class="glass" id="smartCalcCard" style="padding:2.9rem 2rem 2rem;margin-bottom:1.5rem;overflow:hidden;"><div style="position:absolute;top:14px;right:14px;z-index:3;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:50px;background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.32);color:#FBBF24;font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;"><span style="width:6px;height:6px;border-radius:50%;background:#F59E0B;animation:pulse-amber 2s infinite;"></span>In Progress</div><div style="display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);gap:2.5rem;align-items:center;"><div class="case-img" style="min-height:230px;background:radial-gradient(circle at center,rgba(16,185,129,.11),rgba(16,185,129,.02) 55%,transparent 75%);border:1px solid rgba(16,185,129,.10);"><div style="width:170px;height:205px;border-radius:18px;border:1px solid rgba(255,255,255,.12);background:rgba(15,15,18,.75);box-shadow:0 20px 50px rgba(0,0,0,.3);padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;"><div style="width:100%;height:105px;border-radius:9px;border:1px solid rgba(16,185,129,.15);background:rgba(16,185,129,.05);display:flex;align-items:center;justify-content:center;color:#10B981;font-size:.7rem;letter-spacing:.08em;">SMART</div><div style="display:flex;gap:7px;width:100%;"><div style="flex:1;height:27px;border-radius:6px;background:rgba(255,255,255,.06);"></div><div style="flex:1;height:27px;border-radius:6px;background:rgba(16,185,129,.12);"></div><div style="flex:1;height:27px;border-radius:6px;background:rgba(255,255,255,.06);"></div></div></div></div><div><div style="display:flex;align-items:center;gap:8px;margin-bottom:.7rem;"><span style="width:8px;height:8px;border-radius:50%;background:#10B981;box-shadow:0 0 12px rgba(16,185,129,.6);"></span><span style="color:#10B981;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;">EdTech · Embedded System</span></div><h3 style="font-family:var(--font-display);font-weight:900;font-size:clamp(1.6rem,3vw,2.1rem);margin:0 0 .7rem;color:#fff;">Smart Calculator</h3><p style="color:var(--text2);line-height:1.75;margin:0 0 1.2rem;font-size:.92rem;">A multifunctional educational device designed for children and students, combining calculation, learning, communication, productivity, and intelligent assistance in a compact embedded platform.</p><div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:1.4rem;"><span class="glass-sm" style="padding:6px 11px;border-radius:50px;font-size:.7rem;">ESP32-S3</span><span class="glass-sm" style="padding:6px 11px;border-radius:50px;font-size:.7rem;">FreeRTOS</span><span class="glass-sm" style="padding:6px 11px;border-radius:50px;font-size:.7rem;">LVGL</span><span class="glass-sm" style="padding:6px 11px;border-radius:50px;font-size:.7rem;">IoT</span><span class="glass-sm" style="padding:6px 11px;border-radius:50px;font-size:.7rem;">AI</span></div><div style="color:var(--text3);font-size:.75rem;">Hardware & Software Product Concept</div></div></div></article>
-        <article class="glass" style="padding:2rem;overflow:hidden;"><div style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:2.5rem;align-items:center;"><div><div style="display:flex;align-items:center;gap:8px;margin-bottom:.7rem;"><span style="width:8px;height:8px;border-radius:50%;background:#8B5CF6;box-shadow:0 0 12px rgba(139,92,246,.6);"></span><span style="color:#8B5CF6;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;">Software · Web</span></div><h3 style="font-family:var(--font-display);font-weight:900;font-size:clamp(1.6rem,3vw,2.1rem);margin:0 0 .7rem;color:#fff;">Digital Products & Platforms</h3><p style="color:var(--text2);line-height:1.75;margin:0 0 1.2rem;font-size:.92rem;">A growing collection of web applications, experimental tools, and digital platforms focused on practical problems, user experience, and accessible technology.</p><div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:1.4rem;"><span class="glass-sm" style="padding:6px 11px;border-radius:50px;font-size:.7rem;">HTML</span><span class="glass-sm" style="padding:6px 11px;border-radius:50px;font-size:.7rem;">CSS</span><span class="glass-sm" style="padding:6px 11px;border-radius:50px;font-size:.7rem;">JavaScript</span><span class="glass-sm" style="padding:6px 11px;border-radius:50px;font-size:.7rem;">Python</span><span class="glass-sm" style="padding:6px 11px;border-radius:50px;font-size:.7rem;">MySQL</span></div><a href="https://github.com/abdullahbinfahad" target="_blank" rel="noopener noreferrer" style="color:#8B5CF6;font-weight:600;text-decoration:none;font-size:.84rem;display:inline-flex;align-items:center;gap:5px;">View Development Work <span class="ext-arrow">↗</span></a></div><div class="case-img" style="min-height:230px;background:radial-gradient(circle at center,rgba(139,92,246,.11),rgba(139,92,246,.02) 55%,transparent 75%);border:1px solid rgba(139,92,246,.10);"><div style="width:82%;max-width:330px;display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div style="height:85px;border-radius:10px;background:rgba(139,92,246,.08);border:1px solid rgba(139,92,246,.10);"></div><div style="height:85px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);"></div><div style="height:55px;border-radius:10px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.05);"></div><div style="height:55px;border-radius:10px;background:rgba(139,92,246,.06);border:1px solid rgba(139,92,246,.08);"></div></div></div></div></article>
-    </section>
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(pointer:fine)').matches;
+  document.getElementById('yr').textContent = new Date().getFullYear();
 
-    <section id="about" style="position:relative;z-index:10;padding:55px 16px;max-width:1000px;margin:0 auto;">
-        <p class="eyebrow desktop-only" style="text-align:center;">About Me</p>
-        <div class="about-edu-grid two-col-grid">
-            <div>
-                <p class="eyebrow mobile-only" style="text-align:center;">About Me</p>
-                <div class="glass" style="padding:2rem;height:100%;display:flex;flex-direction:column;justify-content:center;">
-                    <p style="color:var(--text2);line-height:1.8;font-size:0.98rem;">I'm <strong style="color:#fff;">Abdullah Bin Fahad</strong>, an Automation Engineering student at <strong style="color:#fff;">Nanjing Tech University</strong> passionate about building <span style="color:#38BDF8;">AI-powered software</span>, <span style="color:#10B981;">intelligent systems</span>, and <span style="color:#8B5CF6;">digital products</span> that solve real-world problems. I believe <strong style="color:#38BDF8;">knowing how to think is more valuable than knowing what to think</strong>, and that <strong style="color:#fff;">curiosity drives innovation</strong>.</p>
-                </div>
-            </div>
-            <div>
-                <p class="eyebrow mobile-only" style="text-align:center;">Education</p>
-                <div class="glass" style="padding:1.8rem;height:100%;display:flex;flex-direction:column;justify-content:center;">
-                    <div style="border-bottom:1px solid rgba(255,255,255,0.05);padding-bottom:0.9rem;margin-bottom:0.9rem;">
-                        <p style="font-weight:700;font-size:0.9rem;">B.Sc. Automation Engineering</p>
-                        <p style="color:var(--text3);font-size:0.8rem;">Nanjing Tech University, China (2025–2029 Expected)</p>
-                        <p style="color:var(--text2);font-size:0.76rem;">Core: Control Systems, Robotics, PLC, Sensors, C/C++</p>
-                    </div>
-                    <div style="border-bottom:1px solid rgba(255,255,255,0.05);padding-bottom:0.9rem;margin-bottom:0.9rem;">
-                        <p style="font-weight:700;font-size:0.9rem;">Higher Secondary Certificate (Science)</p>
-                        <p style="color:var(--text3);font-size:0.8rem;">Bhola Government College, Bangladesh (2022–2024)</p>
-                    </div>
-                    <div>
-                        <p style="font-weight:700;font-size:0.9rem;">Secondary School Certificate (Science)</p>
-                        <p style="color:var(--text3);font-size:0.8rem;">Dhaligour Nagar Secondary School, Bangladesh (2020–2022)</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  /* marquee */
+  var sk1=['HTML5','CSS3','JavaScript','TypeScript','React','Python','C / C++','Supabase','MySQL','Git & GitHub','UI/UX Design','Responsive Web'];
+  var sk2=['ESP32','Arduino','FreeRTOS','LVGL','IoT','PLC','Control Systems','AI Integration','Prompt Engineering','China Sourcing','Technical Writing','Video Editing'];
+  function fill(id,arr,c){var h=arr.concat(arr).map(function(s){return '<span><b style="color:'+c+'">◆</b>'+s+'</span>'}).join('');document.getElementById(id).innerHTML=h}
+  fill('mq1',sk1,'#22D3EE');fill('mq2',sk2,'#A78BFA');
 
-    <section style="position:relative;z-index:10;padding:20px 16px 10px;max-width:780px;margin:0 auto;">
-        <p class="eyebrow" style="text-align:center;">Key Achievements</p>
-        <div class="glass" style="padding:1.8rem;">
-            <ul style="color:var(--text2);line-height:2.2;list-style:none;padding:0;">
-                <li style="display:flex;align-items:flex-start;"><span class="highlight-dot" style="margin-top:0.55rem;"></span><span><strong style="color:#fff;">Automation and Robotics Engineering Student</strong> at Nanjing Tech University.</span></li>
-                <li style="display:flex;align-items:flex-start;"><span class="highlight-dot" style="margin-top:0.55rem;"></span><span>Built AI-powered applications, modern web platforms, embedded systems, and IoT solutions.</span></li>
-                <li style="display:flex;align-items:flex-start;"><span class="highlight-dot" style="margin-top:0.55rem;"></span><span>Developing innovative projects including <strong style="color:#fff;">MarketLens AI</strong> and <strong style="color:#fff;">Smart Calculator</strong>.</span></li>
-                <li style="display:flex;align-items:flex-start;"><span class="highlight-dot" style="margin-top:0.55rem;"></span><span>Author of <strong style="color:#fff;">"Moral Values"</strong>, exploring philosophy, ethics, and critical thinking.</span></li>
-                <li style="display:flex;align-items:flex-start;"><span class="highlight-dot" style="margin-top:0.55rem;"></span><span>Delivered 15+ moral seminars, reaching 500+ attendees (95% positive feedback).</span></li>
-                <li style="display:flex;align-items:flex-start;"><span class="highlight-dot" style="margin-top:0.55rem;"></span><span>Volunteered 100+ hours in cultural exchange, presenting Bangladeshi heritage to 200+ visitors.</span></li>
-                <li style="display:flex;align-items:flex-start;"><span class="highlight-dot" style="margin-top:0.55rem;"></span><span>Organized IoT‑based home automation demo at Science Fair (300+ students/faculty).</span></li>
-            </ul>
-        </div>
-    </section>
+  /* life os grid */
+  var g=document.getElementById('osgrid'),h='';for(var i=0;i<42;i++)h+='<i style="animation-delay:'+(-(i*37%40)/10)+'s"></i>';g.innerHTML=h;
 
-    <!-- ===== Floating doodle stream (compact) ===== -->
-    <section id="journey" style="position:relative;z-index:10;padding:15px 0 25px;">
-        <div class="doodle-space" id="doodleStage">
+  /* nav */
+  var nav=document.getElementById('nav'),prog=document.querySelector('.progress');
+  function onScroll(){var y=scrollY;nav.classList.toggle('solid',y>30);var m=document.documentElement.scrollHeight-innerHeight;prog.style.width=(m>0?y/m*100:0)+'%'}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var links=[].slice.call(document.querySelectorAll('.links a[href^="#"]'));
+  var secIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+  ['founder','work','about','writings','faq'].forEach(function(id){var s=document.getElementById(id);if(s)secIO.observe(s)});
 
-            <!-- lightbulb -->
-            <div class="doodle" style="--y:8%;--dur:32s;--delay:-6s;--fd:6.5s;--fdelay:-1.2s;--d:0.05s;">
-                <span class="doodle-in">
-                    <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                        <path pathLength="1" d="M24 7c-6.8 0-12 5-12 11.4 0 4.3 2.5 7.2 4.6 9.3 1.4 1.4 2.1 2.7 2.1 4.2v1.6h10.6v-1.6c0-1.5.7-2.8 2.1-4.2 2.1-2.1 4.6-5 4.6-9.3C36 12 30.8 7 24 7Z"/>
-                        <path pathLength="1" d="M19 37.5h10"/>
-                        <path pathLength="1" d="M21.5 42h5"/>
-                    </svg>
-                </span>
-            </div>
+  /* mobile menu */
+  var bur=document.getElementById('burger'),mob=document.getElementById('mob');
+  bur.addEventListener('click',function(){var o=mob.classList.toggle('open');bur.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
+  mob.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mob.classList.remove('open');bur.setAttribute('aria-expanded',false);document.body.style.overflow=''})});
 
-            <!-- atom (spin) -->
-            <div class="doodle" style="--y:22%;--dur:26s;--delay:-14s;--fd:7.5s;--fdelay:-2.4s;--d:0.15s;">
-                <span class="doodle-in">
-                    <svg class="doodle-spin" width="50" height="50" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                        <ellipse pathLength="1" cx="24" cy="24" rx="18" ry="7.5"/>
-                        <ellipse pathLength="1" cx="24" cy="24" rx="18" ry="7.5" transform="rotate(60 24 24)"/>
-                        <ellipse pathLength="1" cx="24" cy="24" rx="18" ry="7.5" transform="rotate(120 24 24)"/>
-                        <circle pathLength="1" cx="24" cy="24" r="2"/>
-                    </svg>
-                </span>
-            </div>
+  /* reveal + counters */
+  function count(el){var t=+el.dataset.count,s=el.dataset.suf||'',st=null;function f(ts){if(!st)st=ts;var p=Math.min((ts-st)/1400,1);el.textContent=Math.round(t*(1-Math.pow(1-p,3)))+s;if(p<1)requestAnimationFrame(f)}reduce?el.textContent=t+s:requestAnimationFrame(f)}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;el.classList.add('in');el.querySelectorAll('[data-count]').forEach(count);if(el.classList.contains('skills'))el.classList.add('in');io.unobserve(el)})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('[data-rv]').forEach(function(el){var sib=[].slice.call(el.parentNode.children).filter(function(c){return c.hasAttribute('data-rv')});el.style.transitionDelay=Math.min(sib.indexOf(el)*70,420)+'ms';io.observe(el)});
 
-            <!-- cloud -->
-            <div class="doodle" style="--y:38%;--dur:36s;--delay:-2s;--fd:8.5s;--fdelay:-3.1s;--d:0.25s;">
-                <span class="doodle-in">
-                    <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                        <path pathLength="1" d="M15 33h18.5a6.5 6.5 0 0 0 1.2-12.9A9.2 9.2 0 0 0 16.4 17.2 7.6 7.6 0 0 0 15 33Z"/>
-                    </svg>
-                </span>
-            </div>
+  /* rotating text */
+  var words=['AI-powered products','embedded devices on ESP32','bridges between China & Europe','intelligent web platforms','automation systems'],wi=0,rot=document.getElementById('rot');
+  if(!reduce){setTimeout(function start(){ (function cycle(){var w=words[wi],i=w.length;var del=setInterval(function(){rot.textContent=w.slice(0,--i);if(i<=0){clearInterval(del);wi=(wi+1)%words.length;var n=words[wi],j=0;var typ=setInterval(function(){rot.textContent=n.slice(0,++j);if(j>=n.length){clearInterval(typ);setTimeout(cycle,2200)}},55)}},28)})(); },2600)}
 
-            <!-- spiral -->
-            <div class="doodle" style="--y:12%;--dur:29s;--delay:-20s;--fd:7s;--fdelay:-0.8s;--d:0.35s;">
-                <span class="doodle-in">
-                    <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                        <path pathLength="1" d="M24 24a3 3 0 1 1 6 0 6 6 0 0 1-12 0 9 9 0 0 1 18 0 12 12 0 0 1-24 0"/>
-                    </svg>
-                </span>
-            </div>
+  /* ZCH steps + calculator */
+  var st=[].slice.call(document.querySelectorAll('#steps div')),si=0;
+  setInterval(function(){st[si].classList.remove('on');si=(si+1)%st.length;st[si].classList.add('on')},1500);
+  var cv=document.getElementById('calc'),cn=[42,'3.14','2²=4','π','√2','∑'],ci=0;setInterval(function(){ci=(ci+1)%cn.length;cv.textContent=cn[ci]},1600);
 
-            <!-- sparkle star -->
-            <div class="doodle" data-hide="m" style="--y:52%;--dur:24s;--delay:-9s;--fd:5.5s;--fdelay:-1.7s;--d:0.45s;">
-                <span class="doodle-in">
-                    <svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                        <path pathLength="1" d="M24 6c1.7 9.7 5.3 13.3 15 15-9.7 1.7-13.3 5.3-15 15-1.7-9.7-5.3-13.3-15-15 9.7-1.7 13.3-5.3 15-15Z"/>
-                    </svg>
-                </span>
-            </div>
+  /* FAQ */
+  document.querySelectorAll('.q button').forEach(function(b){b.addEventListener('click',function(){var q=b.parentNode,o=q.classList.contains('open');document.querySelectorAll('.q').forEach(function(x){x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded',false)});if(!o){q.classList.add('open');b.setAttribute('aria-expanded',true)}})});
 
-            <!-- curvy arrow (sway) -->
-            <div class="doodle" style="--y:70%;--dur:34s;--delay:-16s;--fd:6.8s;--fdelay:-2.9s;--d:0.2s;">
-                <span class="doodle-in">
-                    <svg class="doodle-sway" width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                        <path pathLength="1" d="M7 36C17 35 24 27 31 13"/>
-                        <path pathLength="1" d="M31 13l-7.5 1.2"/>
-                        <path pathLength="1" d="M31 13l.8 7.4"/>
-                    </svg>
-                </span>
-            </div>
+  /* form */
+  var form=document.getElementById('form'),fm=document.getElementById('fmsg');
+  form.addEventListener('submit',function(e){e.preventDefault();var btn=form.querySelector('button');btn.disabled=true;fm.style.color='#A3AEC2';fm.textContent='Sending…';
+    fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;form.reset();fm.style.color='#34D399';fm.textContent='✓ Thanks! Your message was sent — I’ll reply soon.'}).catch(function(){fm.style.color='#F87171';fm.textContent='Could not send. Please email abdullahbinfahad.abf@gmail.com'}).finally(function(){btn.disabled=false})});
 
-            <!-- lightning bolt -->
-            <div class="doodle" style="--y:30%;--dur:27s;--delay:-24s;--fd:5.8s;--fdelay:-1.4s;--d:0.3s;">
-                <span class="doodle-in">
-                    <svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                        <path pathLength="1" d="M27 5 13.5 26.5h8.5L20 43l14-22h-8.6L27 5Z"/>
-                    </svg>
-                </span>
-            </div>
+  /* pointer effects */
+  if(fine&&!reduce){
+    var cur=document.querySelector('.cursor');cur.style.opacity=1;
+    addEventListener('pointermove',function(e){cur.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)'},{passive:true});
+    document.querySelectorAll('.card').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+    document.querySelectorAll('.tilt').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateX('+(-y*5)+'deg) rotateY('+(x*6)+'deg) translateY(-4px)'});c.addEventListener('pointerleave',function(){c.style.transform=''})});
+    document.querySelectorAll('.mag').forEach(function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.25-2)+'px)'});b.addEventListener('pointerleave',function(){b.style.transform=''})});
+  }
 
-            <!-- infinity -->
-            <div class="doodle" style="--y:58%;--dur:38s;--delay:-11s;--fd:7.8s;--fdelay:-3.6s;--d:0.4s;">
-                <span class="doodle-in">
-                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                        <path pathLength="1" d="M24 24c-3.2-5.2-6.4-8-10.2-8a8 8 0 0 0 0 16c3.8 0 7-2.8 10.2-8Z"/>
-                        <path pathLength="1" d="M24 24c3.2-5.2 6.4-8 10.2-8a8 8 0 0 1 0 16c-3.8 0-7-2.8-10.2-8Z"/>
-                    </svg>
-                </span>
-            </div>
-
-            <!-- gear (spin) -->
-            <div class="doodle" style="--y:44%;--dur:25s;--delay:-3s;--fd:6.2s;--fdelay:-2.1s;--d:0.5s;">
-                <span class="doodle-in">
-                    <svg class="doodle-spin" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                        <circle pathLength="1" cx="24" cy="24" r="8"/>
-                        <circle pathLength="1" cx="24" cy="24" r="3"/>
-                        <path pathLength="1" d="M24 3v6M24 39v6M3 24h6M39 24h6M9.2 9.2l4.2 4.2M34.6 34.6l4.2 4.2M38.8 9.2l-4.2 4.2M13.4 34.6l-4.2 4.2"/>
-                    </svg>
-                </span>
-            </div>
-
-            <!-- code brackets -->
-            <div class="doodle" data-hide="m" style="--y:76%;--dur:31s;--delay:-19s;--fd:7.2s;--fdelay:-0.6s;--d:0.6s;">
-                <span class="doodle-in">
-                    <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                        <path pathLength="1" d="M17 13 7 24l10 11"/>
-                        <path pathLength="1" d="M31 13l10 11-10 11"/>
-                        <path pathLength="1" d="M27.5 8.5 20.5 39.5"/>
-                    </svg>
-                </span>
-            </div>
-
-            <!-- rocket -->
-            <div class="doodle" style="--y:64%;--dur:35s;--delay:-27s;--fd:6.9s;--fdelay:-3.3s;--d:0.55s;">
-                <span class="doodle-in">
-                    <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                        <path pathLength="1" d="M24 5c5.5 4.8 8.2 11.4 8.2 17.6 0 3.4-.7 6.3-1.9 8.5H17.7c-1.2-2.2-1.9-5.1-1.9-8.5C15.8 16.4 18.5 9.8 24 5Z"/>
-                        <circle pathLength="1" cx="24" cy="19.5" r="3.2"/>
-                        <path pathLength="1" d="M17.7 31.1 13 39.5l6.4-2.3M30.3 31.1l4.7 8.4-6.4-2.3"/>
-                        <path pathLength="1" d="M21.8 35.5c.6 2.4 1.5 4.4 2.2 5.5.7-1.1 1.6-3.1 2.2-5.5"/>
-                    </svg>
-                </span>
-            </div>
-
-            <!-- coffee cup -->
-            <div class="doodle" style="--y:84%;--dur:28s;--delay:-8s;--fd:8.2s;--fdelay:-2.7s;--d:0.65s;">
-                <span class="doodle-in">
-                    <svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                        <path pathLength="1" d="M11 17h21v9a10.5 10.5 0 0 1-21 0v-9Z"/>
-                        <path pathLength="1" d="M32 19h3.2a5 5 0 0 1 0 10H32"/>
-                        <path pathLength="1" d="M18 9.5c0-2 2-2.4 2-4.5M25 9.5c0-2 2-2.4 2-4.5"/>
-                    </svg>
-                </span>
-            </div>
-
-            <!-- location pin -->
-            <div class="doodle" style="--y:18%;--dur:33s;--delay:-23s;--fd:6.4s;--fdelay:-1.9s;--d:0.75s;">
-                <span class="doodle-in">
-                    <svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                        <path pathLength="1" d="M24 43s12.5-11.7 12.5-21a12.5 12.5 0 1 0-25 0C11.5 31.3 24 43 24 43Z"/>
-                        <circle pathLength="1" cx="24" cy="21.5" r="4.6"/>
-                    </svg>
-                </span>
-            </div>
-
-            <!-- small star -->
-            <div class="doodle" data-hide="m" style="--y:88%;--dur:23s;--delay:-13s;--fd:5.2s;--fdelay:-0.9s;--d:0.85s;">
-                <span class="doodle-in">
-                    <svg width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                        <path pathLength="1" d="M24 8c1.4 8 4.4 11 12.4 12.4C28.4 21.8 25.4 24.8 24 32.8 22.6 24.8 19.6 21.8 11.6 20.4 19.6 19 22.6 16 24 8Z"/>
-                    </svg>
-                </span>
-            </div>
-
-        </div>
-    </section>
-    <!-- ===== End floating doodle stream ===== -->
-
-    <section style="position:relative;z-index:10;padding:15px 16px 50px;max-width:720px;margin:0 auto;">
-        <p class="eyebrow" style="text-align:center;">Technical Expertise</p>
-        <div class="glass" style="padding:2rem;">
-            <div class="skill-row"><div class="lbl"><span>Frontend Development (HTML, CSS, JavaScript)</span><span>Advanced</span></div><div class="track"><div class="fill" style="--w:90%;"></div></div></div>
-            <div class="skill-row"><div class="lbl"><span>Python Programming</span><span>Advanced</span></div><div class="track"><div class="fill" style="--w:85%;"></div></div></div>
-            <div class="skill-row"><div class="lbl"><span>Embedded Systems & IoT (ESP32, Arduino)</span><span>Advanced</span></div><div class="track"><div class="fill" style="--w:85%;"></div></div></div>
-            <div class="skill-row"><div class="lbl"><span>Automation & Control Systems</span><span>Advanced</span></div><div class="track"><div class="fill" style="--w:75%;"></div></div></div>
-            <div class="skill-row"><div class="lbl"><span>AI Integration & Prompt Engineering</span><span>Advanced</span></div><div class="track"><div class="fill" style="--w:80%;"></div></div></div>
-            <div class="skill-row"><div class="lbl"><span>Git, GitHub & Version Control</span><span>Advanced</span></div><div class="track"><div class="fill" style="--w:80%;"></div></div></div>
-            <div class="skill-row"><div class="lbl"><span>MySQL & Database Design</span><span>Intermediate</span></div><div class="track"><div class="fill" style="--w:75%;"></div></div></div>
-            <div class="skill-row"><div class="lbl"><span>Technical Writing & Documentation</span><span>Advanced</span></div><div class="track"><div class="fill" style="--w:90%;"></div></div></div>
-        </div>
-    </section>
-
-    <section style="position:relative;z-index:10;padding:30px 16px;max-width:900px;margin:0 auto;text-align:center;">
-        <h2 class="display" style="font-size:clamp(1.5rem,3.5vw,2.5rem);margin-bottom:1.8rem;">Technologies & Skills</h2>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
-            <span class="glass-sm" style="padding:9px 18px;border-radius:50px;">HTML5</span><span class="glass-sm" style="padding:9px 18px;border-radius:50px;">CSS3</span><span class="glass-sm" style="padding:9px 18px;border-radius:50px;">JavaScript</span><span class="glass-sm" style="padding:9px 18px;border-radius:50px;">Python</span><span class="glass-sm" style="padding:9px 18px;border-radius:50px;">C</span><span class="glass-sm" style="padding:9px 18px;border-radius:50px;">Embedded C/C++</span><span class="glass-sm" style="padding:9px 18px;border-radius:50px;">MySQL</span><span class="glass-sm" style="padding:9px 18px;border-radius:50px;">Git</span><span class="glass-sm" style="padding:9px 18px;border-radius:50px;">GitHub</span><span class="glass-sm" style="padding:9px 18px;border-radius:50px;">AI Integration</span><span class="glass-sm" style="padding:9px 18px;border-radius:50px;">Prompt Engineering</span><span class="glass-sm" style="padding:9px 18px;border-radius:50px;">Automation Engineering</span><span class="glass-sm" style="padding:9px 18px;border-radius:50px;">Embedded Systems</span><span class="glass-sm" style="padding:9px 18px;border-radius:50px;">ESP32</span><span class="glass-sm" style="padding:9px 18px;border-radius:50px;">Arduino</span><span class="glass-sm" style="padding:9px 18px;border-radius:50px;">FreeRTOS</span><span class="glass-sm" style="padding:9px 18px;border-radius:50px;">LVGL</span><span class="glass-sm" style="padding:9px 18px;border-radius:50px;">IoT Development</span><span class="glass-sm" style="padding:9px 18px;border-radius:50px;">UI/UX Design</span><span class="glass-sm" style="padding:9px 18px;border-radius:50px;">Responsive Web Design</span><span class="glass-sm" style="padding:9px 18px;border-radius:50px;">Technical Writing</span><span class="glass-sm" style="padding:9px 18px;border-radius:50px;">Video Editing</span>
-        </div>
-    </section>
-
-    <section style="position:relative;z-index:10;padding:40px 16px;max-width:1100px;margin:0 auto;">
-        <h2 class="display" style="text-align:center;font-size:clamp(1.6rem,3.5vw,2.6rem);margin-bottom:2rem;">Experience at a Glance</h2>
-        <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;">
-            <div class="glass-sm" style="flex:1 1 0;min-width:110px;padding:1.2rem 0.8rem;text-align:center;"><div class="stat-num">3+</div><div class="stat-lbl">Years of Dev</div></div>
-            <div class="glass-sm" style="flex:1 1 0;min-width:110px;padding:1.2rem 0.8rem;text-align:center;"><div class="stat-num">20+</div><div class="stat-lbl">Tech & Tools</div></div>
-            <div class="glass-sm" style="flex:1 1 0;min-width:110px;padding:1.2rem 0.8rem;text-align:center;"><div class="stat-num">6+</div><div class="stat-lbl">Projects</div></div>
-            <div class="glass-sm" style="flex:1 1 0;min-width:110px;padding:1.2rem 0.8rem;text-align:center;"><div class="stat-num">4</div><div class="stat-lbl">Languages</div></div>
-            <div class="glass-sm" style="flex:1 1 0;min-width:110px;padding:1.2rem 0.8rem;text-align:center;"><div class="stat-num">2</div><div class="stat-lbl">AI Concepts</div></div>
-            <div class="glass-sm" style="flex:1 1 0;min-width:110px;padding:1.2rem 0.8rem;text-align:center;"><div class="stat-num">∞</div><div class="stat-lbl">Curiosity</div></div>
-        </div>
-    </section>
-
-    <section style="position:relative;z-index:10;padding:60px 16px;max-width:1000px;margin:0 auto;">
-        <p class="eyebrow" style="text-align:center;">Philosophy & Vision</p>
-        <div class="glass" style="padding:2.5rem;">
-            <h2 class="display" style="font-size:clamp(1.6rem,3vw,2.3rem);text-align:center;margin-bottom:1.25rem;">Building Technology with Purpose</h2>
-            <p style="color:var(--text2);line-height:1.9;text-align:center;max-width:680px;margin:0 auto 2.5rem;">I believe technology should <strong style="color:#fff;">empower people</strong>, not replace them. That's why my work is driven by curiosity, critical thinking, and ethical engineering.</p>
-            <div class="philosophy-cards">
-                <div class="glass-sm" style="padding:1.25rem;"><h3 style="margin:0 0 .6rem;font-size:1rem;color:#fff;">Think Independently</h3><p style="margin:0;color:var(--text2);line-height:1.7;">Challenge assumptions and develop original ideas.</p></div>
-                <div class="glass-sm" style="padding:1.25rem;"><h3 style="margin:0 0 .6rem;font-size:1rem;color:#fff;">Stay Curious</h3><p style="margin:0;color:var(--text2);line-height:1.7;">Continuous learning drives innovation.</p></div>
-                <div class="glass-sm" style="padding:1.25rem;"><h3 style="margin:0 0 .6rem;font-size:1rem;color:#fff;">Build Responsibly</h3><p style="margin:0;color:var(--text2);line-height:1.7;">Technology should respect people and society.</p></div>
-                <div class="glass-sm" style="padding:1.25rem;"><h3 style="margin:0 0 .6rem;font-size:1rem;color:#fff;">Create Impact</h3><p style="margin:0;color:var(--text2);line-height:1.7;">Solve real-world challenges through scalable solutions.</p></div>
-            </div>
-        </div>
-    </section>
-
-    <section id="blog" style="position:relative;z-index:10;padding:50px 16px;max-width:1000px;margin:0 auto;">
-        <h2 class="display" style="text-align:center;font-size:clamp(1.7rem,3.8vw,2.8rem);margin-bottom:2rem;">Latest Writings</h2>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;">
-            <a href="https://posts.abdullahbinfahad.info/at-a-certain-point-neither-happiness-nor-sorrow-holds-any-meaning-where-life-itself-is-an-illusion/" target="_blank" rel="noopener noreferrer" class="glass" style="padding:1.5rem;text-decoration:none;color:inherit;display:block;">
-                <div style="width:100%;height:170px;border-radius:12px;overflow:hidden;margin-bottom:1rem;"><img src="https://cdn.vox-cdn.com/thumbor/fvwe9t7KT4Eixb4bU-FTvvpOMo0=/1400x788/filters:format(jpeg)/cdn.vox-cdn.com/uploads/chorus_asset/file/19715160/GettyImages_515177654.jpg" alt="Philosophical Essay" loading="lazy" style="width:100%;height:100%;object-fit:cover;"></div>
-                <p style="color:var(--text3);font-size:0.68rem;margin-bottom:0.3rem;text-transform:uppercase;">Philosophical Essay</p>
-                <h4 style="font-family:var(--font-display);font-weight:700;font-size:0.95rem;color:#fff;line-height:1.35;">At a Certain Point, Neither Happiness Nor Sorrow Holds Any Meaning <span class="ext-arrow">↗</span></h4>
-            </a>
-            <a href="https://posts.abdullahbinfahad.info/illusion-of-existence/" target="_blank" rel="noopener noreferrer" class="glass" style="padding:1.5rem;text-decoration:none;color:inherit;display:block;">
-                <div style="width:100%;height:170px;border-radius:12px;overflow:hidden;margin-bottom:1rem;"><img src="https://posts.abdullahbinfahad.info/assets/uploads/alone-picture.png" alt="Existential Reflection" loading="lazy" style="width:100%;height:100%;object-fit:cover;"></div>
-                <p style="color:var(--text3);font-size:0.68rem;margin-bottom:0.3rem;text-transform:uppercase;">Existential Reflection</p>
-                <h4 style="font-family:var(--font-display);font-weight:700;font-size:0.95rem;color:#fff;line-height:1.35;">অস্তিত্বের ভ্রম: আপনি কি শুধুই একটি কল্পিত পরিচয়? <span class="ext-arrow">↗</span></h4>
-            </a>
-            <a href="https://posts.abdullahbinfahad.info/how-love-really-looks-like/" target="_blank" rel="noopener noreferrer" class="glass" style="padding:1.5rem;text-decoration:none;color:inherit;display:block;">
-                <div style="width:100%;height:170px;border-radius:12px;overflow:hidden;margin-bottom:1rem;"><img src="https://webneel.com/daily/sites/default/files/images/daily/02-2013/6-romantic-couple-photography.jpg" alt="How Love Really Looks Like" loading="lazy" style="width:100%;height:100%;object-fit:cover;"></div>
-                <p style="color:var(--text3);font-size:0.68rem;margin-bottom:0.3rem;text-transform:uppercase;">Relationships</p>
-                <h4 style="font-family:var(--font-display);font-weight:700;font-size:0.95rem;color:#fff;line-height:1.35;">How Love Really Looks Like <span class="ext-arrow">↗</span></h4>
-            </a>
-        </div>
-        <div style="text-align:center;margin-top:2rem;"><a href="https://posts.abdullahbinfahad.info/" target="_blank" rel="noopener noreferrer" class="btn-pill btn-outline">View All Writings <span class="ext-arrow">↗</span></a></div>
-    </section>
-
-    <section style="position:relative;z-index:10;padding:50px 16px;max-width:1100px;margin:0 auto;">
-        <div class="two-col-grid">
-            <div id="faq">
-                <p class="eyebrow" style="text-align:center;">Questions</p>
-                <h2 class="display" style="text-align:center;font-size:clamp(1.7rem,3.8vw,2.8rem);margin-bottom:2rem;">Frequently Asked Questions</h2>
-                <div style="display:flex;flex-direction:column;gap:0.6rem;">
-                    <div class="faq-item glass-sm" style="padding:1rem 1.3rem;cursor:pointer;" onclick="toggleFAQ(this)"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-weight:600;color:#fff;font-size:0.88rem;">What do you work on?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 9l-7 7-7-7"/></svg></div><div class="faq-answer">I work across AI-powered software, web development, automation, embedded systems, IoT, and digital product development.</div></div>
-                    <div class="faq-item glass-sm" style="padding:1rem 1.3rem;cursor:pointer;" onclick="toggleFAQ(this)"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-weight:600;color:#fff;font-size:0.88rem;">What technologies do you use?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 9l-7 7-7-7"/></svg></div><div class="faq-answer">My technical stack includes Python, C/C++, HTML, CSS, JavaScript, MySQL, Git, GitHub, ESP32, Arduino, FreeRTOS, LVGL, and other tools used for AI, automation, and embedded development.</div></div>
-                    <div class="faq-item glass-sm" style="padding:1rem 1.3rem;cursor:pointer;" onclick="toggleFAQ(this)"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-weight:600;color:#fff;font-size:0.88rem;">What are you currently studying?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 9l-7 7-7-7"/></svg></div><div class="faq-answer">I am pursuing a Bachelor's degree in Automation Engineering at Nanjing Tech University in China, with a focus on automation, intelligent systems, and practical engineering.</div></div>
-                    <div class="faq-item glass-sm" style="padding:1rem 1.3rem;cursor:pointer;" onclick="toggleFAQ(this)"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-weight:600;color:#fff;font-size:0.88rem;">Are you open to collaborations?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 9l-7 7-7-7"/></svg></div><div class="faq-answer">Yes. I am open to meaningful collaborations involving software, AI, automation, embedded systems, research, and technology-driven projects.</div></div>
-                    <div class="faq-item glass-sm" style="padding:1rem 1.3rem;cursor:pointer;" onclick="toggleFAQ(this)"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-weight:600;color:#fff;font-size:0.88rem;">Where are you based?</span><svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 9l-7 7-7-7"/></svg></div><div class="faq-answer">I am currently based in China while pursuing my degree at Nanjing Tech University and developing projects with a global perspective.</div></div>
-                </div>
-            </div>
-            <div id="contact">
-                <p class="eyebrow" style="text-align:center;">📬 Contact</p>
-                <h2 class="display" style="text-align:center;font-size:clamp(1.7rem,3.8vw,2.8rem);margin-bottom:1.5rem;">Let's Work Together</h2>
-                <div class="glass" style="padding:2.5rem;">
-                    <form action="https://formspree.io/f/meajaqdz" method="POST" onsubmit="handleSubmit(event)" style="display:flex;flex-direction:column;gap:1rem;">
-                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
-                            <input type="text" name="name" placeholder="Your Name" required>
-                            <input type="email" name="email" placeholder="Email Address" required>
-                        </div>
-                        <textarea name="message" rows="4" placeholder="Tell me about your project..." required></textarea>
-                        <div style="display:flex;justify-content:flex-end;"><button type="submit" class="btn-pill btn-primary">Send Message</button></div>
-                    </form>
-                    <div style="display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.05);justify-content:center;font-size:0.83rem;">
-                        <a href="mailto:abdullahbinfahad.abf@gmail.com" style="color:var(--text2);text-decoration:none;display:flex;align-items:center;gap:5px;">📧 Email</a>
-                        <a href="https://github.com/abdullahbinfahad" target="_blank" rel="noopener noreferrer" style="color:var(--text2);text-decoration:none;display:flex;align-items:center;gap:5px;">💻 GitHub</a>
-                        <span style="color:var(--text3);display:flex;align-items:center;gap:5px;">📍 Nanjing, China</span>
-                        <span style="color:var(--text3);display:flex;align-items:center;gap:5px;">📱 +86 18105180247</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer style="padding:32px 16px;text-align:center;border-top:1px solid rgba(255,255,255,0.04);">
-        <div style="max-width:850px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:0.75rem;color:var(--text3);">
-            <p style="margin:0;">© 2026 Abdullah Bin Fahad. All rights reserved.</p>
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;">
-                <span style="display:flex;align-items:center;gap:5px;"><span class="pulse-dot" style="width:5px;height:5px;"></span> Nanjing, China</span>
-                <span id="localTime" style="color:#52525B;"></span>
-            </div>
-        </div>
-        <a href="https://www.abdullahbinfahad.info" style="color:#52525B;text-decoration:none;font-size:0.7rem;margin-top:8px;display:inline-block;">www.abdullahbinfahad.info</a>
-    </footer>
-
-    <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.157.0/build/three.module.js"}}</script>
-    <script type="module">
-        import * as THREE from 'three';
-        const bgCanvas = document.getElementById('bg3d');
-        const bgRenderer = new THREE.WebGLRenderer({ canvas: bgCanvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-        bgRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-        bgRenderer.setSize(window.innerWidth, window.innerHeight);
-        const bgScene = new THREE.Scene();
-        const bgCamera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.5, 100);
-        bgCamera.position.z = 40;
-        const pCount = 150;
-        const pPos = new Float32Array(pCount * 3);
-        for (let i = 0; i < pCount; i++) { pPos[i * 3] = (Math.random() - 0.5) * 70; pPos[i * 3 + 1] = (Math.random() - 0.5) * 45; pPos[i * 3 + 2] = (Math.random() - 0.5) * 35; }
-        const pGeo = new THREE.BufferGeometry();
-        pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-        const pMat = new THREE.PointsMaterial({ color: 0x0EA5E9, size: 0.08, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false });
-        const particles = new THREE.Points(pGeo, pMat);
-        bgScene.add(particles);
-        let mX = 0, mY = 0, tX = 0, tY = 0;
-        document.addEventListener('mousemove', (e) => { tX = (e.clientX / window.innerWidth) * 2 - 1; tY = -(e.clientY / window.innerHeight) * 2 + 1; });
-
-        let bgRunning = true;
-        document.addEventListener('visibilitychange', () => { bgRunning = !document.hidden; });
-
-        function bgAnimate() { requestAnimationFrame(bgAnimate); if (!bgRunning) return; mX += (tX - mX) * 0.02; mY += (tY - mY) * 0.02; particles.rotation.y += 0.0003; particles.rotation.x += mY * 0.0004; particles.rotation.z += mX * 0.0003; bgRenderer.render(bgScene, bgCamera); }
-        bgAnimate();
-        window.addEventListener('resize', () => { bgCamera.aspect = window.innerWidth / window.innerHeight; bgCamera.updateProjectionMatrix(); bgRenderer.setSize(window.innerWidth, window.innerHeight); });
-
-        const rocketCanvas = document.getElementById('rocketCanvas');
-        const rocketContainer = document.getElementById('planeContainer');
-        if (rocketCanvas && rocketContainer) {
-            const rRenderer = new THREE.WebGLRenderer({ canvas: rocketCanvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-            rRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-            const rScene = new THREE.Scene();
-            const rCamera = new THREE.PerspectiveCamera(45, rocketContainer.clientWidth / Math.max(rocketContainer.clientHeight, 1), 0.1, 100);
-            rCamera.position.set(0, 2, 12);
-            rCamera.lookAt(0, 0, 0);
-            rScene.add(new THREE.AmbientLight(0xffffff, 0.6));
-            const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
-            dirLight.position.set(5, 8, 5);
-            rScene.add(dirLight);
-            const rocketGroup = new THREE.Group();
-            const bodyGeo = new THREE.CylinderGeometry(0.18, 0.24, 2.2, 16); bodyGeo.rotateX(Math.PI / 2);
-            const bodyMat = new THREE.MeshStandardMaterial({ color: 0xe0e0e0, metalness: 0.7, roughness: 0.3 });
-            rocketGroup.add(new THREE.Mesh(bodyGeo, bodyMat));
-            const noseGeo = new THREE.ConeGeometry(0.22, 0.7, 16); noseGeo.rotateX(-Math.PI / 2);
-            const nose = new THREE.Mesh(noseGeo, bodyMat); nose.position.set(1.55, 0, 0); rocketGroup.add(nose);
-            const finGeo = new THREE.BoxGeometry(0.06, 0.25, 0.45);
-            for (let i = 0; i < 3; i++) { const fin = new THREE.Mesh(finGeo, bodyMat); fin.position.set(-0.7, 0.2, 0); fin.rotation.x = (i * Math.PI * 2) / 3; rocketGroup.add(fin); }
-            const nozzleGeo = new THREE.CylinderGeometry(0.14, 0.18, 0.4, 12); nozzleGeo.rotateX(Math.PI / 2);
-            const nozzle = new THREE.Mesh(nozzleGeo, new THREE.MeshStandardMaterial({ color: 0x333333, metalness: 0.9, roughness: 0.2 })); nozzle.position.set(-1.3, 0, 0); rocketGroup.add(nozzle);
-            const flameOuterGeo = new THREE.ConeGeometry(0.18, 0.9, 8); flameOuterGeo.rotateX(Math.PI / 2);
-            const flameOuter = new THREE.Mesh(flameOuterGeo, new THREE.MeshBasicMaterial({ color: 0xff4400, transparent: true, opacity: 0.7, blending: THREE.AdditiveBlending, depthWrite: false })); flameOuter.position.set(-1.85, 0, 0); rocketGroup.add(flameOuter);
-            const flameInnerGeo = new THREE.ConeGeometry(0.09, 0.6, 6); flameInnerGeo.rotateX(Math.PI / 2);
-            const flameInner = new THREE.Mesh(flameInnerGeo, new THREE.MeshBasicMaterial({ color: 0xffaa00, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false })); flameInner.position.set(-1.7, 0, 0); rocketGroup.add(flameInner);
-            const flameCoreGeo = new THREE.ConeGeometry(0.04, 0.4, 4); flameCoreGeo.rotateX(Math.PI / 2);
-            const flameCore = new THREE.Mesh(flameCoreGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false })); flameCore.position.set(-1.65, 0, 0); rocketGroup.add(flameCore);
-            const smokeCount = 100; const smokePositions = new Float32Array(smokeCount * 3); const smokeColors = new Float32Array(smokeCount * 3);
-            for (let i = 0; i < smokeCount; i++) { smokePositions[i * 3] = -1.6 - Math.random() * 2.5; smokePositions[i * 3 + 1] = (Math.random() - 0.5) * 0.5; smokePositions[i * 3 + 2] = (Math.random() - 0.5) * 0.5; const gray = 0.3 + Math.random() * 0.4; smokeColors[i * 3] = gray; smokeColors[i * 3 + 1] = gray; smokeColors[i * 3 + 2] = gray; }
-            const smokeGeo = new THREE.BufferGeometry(); smokeGeo.setAttribute('position', new THREE.BufferAttribute(smokePositions, 3)); smokeGeo.setAttribute('color', new THREE.BufferAttribute(smokeColors, 3));
-            const smokeMat = new THREE.PointsMaterial({ size: 0.12, vertexColors: true, blending: THREE.NormalBlending, depthWrite: false, transparent: true, opacity: 0.5 });
-            const smoke = new THREE.Points(smokeGeo, smokeMat); rocketGroup.add(smoke);
-            rocketGroup.rotation.y = -0.05; rScene.add(rocketGroup);
-            let rocketX = -8; const speed = 0.022;
-            function updateSize() { const w = rocketContainer.clientWidth; const h = Math.max(rocketContainer.clientHeight, 1); rRenderer.setSize(w, h); rCamera.aspect = w / h; rCamera.updateProjectionMatrix(); }
-            updateSize();
-            let rocketVisible = true; const rocketObserver = new IntersectionObserver((entries) => { entries.forEach(entry => { rocketVisible = entry.isIntersecting; }); }, { threshold: 0.1 }); rocketObserver.observe(rocketContainer);
-            function rocketAnimate() { requestAnimationFrame(rocketAnimate); if (!rocketVisible) return; rocketX += speed; if (rocketX > 8) rocketX = -8; rocketGroup.position.x = rocketX; rocketGroup.position.y = Math.sin(rocketX * 0.7) * 0.5; rocketGroup.rotation.z = Math.sin(rocketX * 0.5) * 0.05 - 0.02; flameOuter.scale.setScalar(0.7 + Math.random() * 0.6); flameInner.scale.setScalar(0.8 + Math.random() * 0.5); flameCore.scale.setScalar(0.7 + Math.random() * 0.6); for (let i = 0; i < smokeCount; i++) { smokePositions[i * 3] -= 0.04 + Math.random() * 0.04; smokePositions[i * 3 + 1] += (Math.random() - 0.5) * 0.03; smokePositions[i * 3 + 2] += (Math.random() - 0.5) * 0.03; if (smokePositions[i * 3] < -3.0) { smokePositions[i * 3] = -1.5; smokePositions[i * 3 + 1] = (Math.random() - 0.5) * 0.4; smokePositions[i * 3 + 2] = (Math.random() - 0.5) * 0.4; } const gray = 0.2 + Math.random() * 0.35; smokeColors[i * 3] = gray; smokeColors[i * 3 + 1] = gray; smokeColors[i * 3 + 2] = gray; } smokeGeo.attributes.position.needsUpdate = true; smokeGeo.attributes.color.needsUpdate = true; rRenderer.render(rScene, rCamera); }
-            rocketAnimate(); window.addEventListener('resize', updateSize);
-        }
-    </script>
-
-    <script>
-        // Resume is a native single-anchor link; no script navigation is needed.
-
-        // External links use their canonical absolute href values.
-        document.querySelectorAll('a[href="https://games.abdullahbinfahad.info/"]').forEach(link => {
-            link.addEventListener('click', function(e) {
-                e.preventDefault();
-                window.open('https://games.abdullahbinfahad.info/', '_blank', 'noopener,noreferrer');
-            });
-        });
-        document.querySelectorAll('a[href="https://posts.abdullahbinfahad.info/"]').forEach(link => {
-            link.addEventListener('click', function(e) {
-                e.preventDefault();
-                window.open('https://posts.abdullahbinfahad.info/', '_blank', 'noopener,noreferrer');
-            });
-        });
-        document.querySelectorAll('a[href="https://github.com/abdullahbinfahad/BridgeX/tree/main"]').forEach(link => {
-            link.addEventListener('click', function(e) {
-                e.preventDefault();
-                window.open('https://github.com/abdullahbinfahad/BridgeX/tree/main', '_blank', 'noopener,noreferrer');
-            });
-        });
-
-        const hamBtn = document.getElementById('hamBtn'), mobMenu = document.getElementById('mobMenu'), hamIcon = document.getElementById('hamIcon');
-        hamBtn.addEventListener('click', (e) => { const o = mobMenu.classList.contains('open'); mobMenu.classList.toggle('open', !o); hamIcon.textContent = o ? '☰' : '✕'; });
-        mobMenu.addEventListener('click', function(e) { if (e.target === mobMenu) { mobMenu.classList.remove('open'); hamIcon.textContent = '☰'; } });
-        mobMenu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => { mobMenu.classList.remove('open'); hamIcon.textContent = '☰'; }));
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mobMenu.classList.contains('open')) { mobMenu.classList.remove('open'); hamIcon.textContent = '☰'; } });
-
-        function toggleFAQ(el) { const act = el.classList.contains('active'); document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active')); if (!act) el.classList.add('active'); }
-
-        async function handleSubmit(e) {
-            e.preventDefault();
-            const form = e.target;
-            const btn = form.querySelector('button');
-            const originalText = btn.textContent;
-            btn.textContent = 'Sending...';
-            btn.style.background = '#0EA5E9';
-            btn.disabled = true;
-            try {
-                const response = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
-                if (response.ok) { btn.textContent = 'Sent! ✓'; btn.style.background = '#10B981'; form.reset(); }
-                else { btn.textContent = 'Error! Try again'; btn.style.background = '#F43F5E'; }
-            } catch (error) { btn.textContent = 'Error! Try again'; btn.style.background = '#F43F5E'; }
-            setTimeout(() => { btn.textContent = originalText; btn.style.background = '#0EA5E9'; btn.disabled = false; }, 3000);
-        }
-
-        function updTime() { document.getElementById('localTime').textContent = '🕐 ' + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Asia/Shanghai', hour12: true }) + ' CST'; }
-        updTime();
-        setInterval(updTime, 60000);
-
-        const skillObserver = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { const row = entry.target; row.classList.add('visible'); row.querySelectorAll('.fill').forEach(f => { f.style.width = f.style.getPropertyValue('--w'); }); } }); }, { threshold: 0.3 });
-        document.querySelectorAll('.skill-row').forEach(row => skillObserver.observe(row));
-        window.addEventListener('load', () => { document.querySelectorAll('.skill-row').forEach(row => { const rect = row.getBoundingClientRect(); if (rect.top < window.innerHeight && rect.bottom > 0) { row.classList.add('visible'); row.querySelectorAll('.fill').forEach(f => { f.style.width = f.style.getPropertyValue('--w'); }); } }); });
-    </script>
-
-    <!-- ===== Floating doodle stream script ===== -->
-    <script>
-        (function () {
-            var stage = document.getElementById('doodleStage');
-            if (!stage) return;
-            var obs = new IntersectionObserver(function (entries) {
-                entries.forEach(function (en) {
-                    if (en.isIntersecting) {
-                        stage.classList.add('drawn');
-                        obs.disconnect();
-                    }
-                });
-            }, { threshold: 0.15 });
-            obs.observe(stage);
-        })();
-    </script>
+  /* particle network */
+  if(!reduce){
+    var cvs=document.getElementById('net'),ctx=cvs.getContext('2d'),W,H,P=[],mx=-999,my=-999,dpr=Math.min(devicePixelRatio||1,1.5),run=true;
+    function size(){W=innerWidth;H=innerHeight;cvs.width=W*dpr;cvs.height=H*dpr;cvs.style.width=W+'px';cvs.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);var n=Math.min(90,Math.floor(W*H/16000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.6+.4})}
+    size();addEventListener('resize',size);
+    addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY},{passive:true});
+    document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)requestAnimationFrame(draw)});
+    function draw(){if(!run)return;ctx.clearRect(0,0,W,H);
+      for(var i=0;i<P.length;i++){var p=P[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+        var dx=p.x-mx,dy=p.y-my,d=dx*dx+dy*dy;if(d<14000){p.x+=dx/90;p.y+=dy/90}
+        ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fillStyle='rgba(165,243,252,.55)';ctx.fill();
+        for(var j=i+1;j<P.length;j++){var q=P[j],ex=p.x-q.x,ey=p.y-q.y,e2=ex*ex+ey*ey;if(e2<13000){ctx.strokeStyle='rgba(34,211,238,'+(.13*(1-e2/13000))+')';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}}
+      requestAnimationFrame(draw)}
+    requestAnimationFrame(draw);
+  }
+})();
+</script>
 </body>
 </html>
