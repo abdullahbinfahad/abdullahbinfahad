@@ -23,9 +23,8 @@
 
 ## 🧭 About me
 
-<table>
-<tr>
-<td width="52%" valign="top">
+<div style="display: flex; flex-wrap: wrap; gap: 16px;">
+<div style="flex: 1 1 320px; min-width: 280px;">
 
 I'm **Abdullah Bin Fahad (明远)** — an engineer-founder working where **software, hardware and global trade** meet.
 
@@ -37,12 +36,11 @@ I'm **Abdullah Bin Fahad (明远)** — an engineer-founder working where **soft
 - 🎤 Speaker & mentor — **15+ seminars**, **500+ participants**
 - ✍️ Writing on ethics, technology and critical thinking
 
-</td>
-<td width="48%" valign="top">
+</div>
+<div style="flex: 1 1 320px; min-width: 280px;">
 <img src="./assets/terminal.svg" width="100%" alt="Terminal intro"/>
-</td>
-</tr>
-</table>
+</div>
+</div>
 
 ## 🏢 Founder spotlight
 
