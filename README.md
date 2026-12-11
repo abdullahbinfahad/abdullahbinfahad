@@ -29,7 +29,7 @@
 
 I'm **Abdullah Bin Fahad (明远)** — an engineer-founder working where **software, hardware and global trade** meet.
 
-- 🏢 **Founder of [ZCH Sourcing](https://zchsourcing.com)** — a buyer-side China sourcing agency for European businesses
+- 🏢 **CO-Founder of [ZCH Sourcing](https://zchsourcing.com)** — a buyer-side China sourcing agency for European businesses
 - 🎓 **BSc Automation Engineering** at Nanjing Tech University *(expected 2029)*
 - 🤖 Building **AI-powered tools** — decision support, local-first assistants, agents
 - 🔌 Designing **embedded devices** on ESP32-S3 with FreeRTOS & LVGL
