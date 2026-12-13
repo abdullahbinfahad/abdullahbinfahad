@@ -1,5 +1,5 @@
 <a href="https://abdullahbinfahad.info">
-  <img src="./assets/header.svg" width="100%" alt="Abdullah Bin Fahad — Founder of ZCH Sourcing · Automation Engineering · AI & Embedded Systems"/>
+  <img src="./assets/header.svg" width="100%" alt="Abdullah Bin Fahad — Co-Founder of ZCH Sourcing · Automation Engineering · AI & Embedded Systems"/>
 </a>
 
 <p align="center">
